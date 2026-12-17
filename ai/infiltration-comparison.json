@@ -1,0 +1,194 @@
+[
+  {
+    "weather": "Gerimis",
+    "constant": [
+      {
+        "minute": 5,
+        "wet": "0%",
+        "retained": 0.2850122835224011,
+        "absorbed": 1.2040933203668076,
+        "capacity": 0
+      },
+      {
+        "minute": 15,
+        "wet": "0%",
+        "retained": 0.546291921239317,
+        "absorbed": 3.8996852446900387,
+        "capacity": 0
+      },
+      {
+        "minute": 30,
+        "wet": "0%",
+        "retained": 0.8106091148895376,
+        "absorbed": 8.04115883095585,
+        "capacity": 0
+      },
+      {
+        "minute": 60,
+        "wet": "0%",
+        "retained": 1.2380904441270884,
+        "absorbed": 16.334530800172267,
+        "capacity": 0
+      }
+    ],
+    "regression": [
+      {
+        "minute": 5,
+        "wet": "0%",
+        "retained": 0.25699037728260216,
+        "absorbed": 1.2321152266066258,
+        "capacity": 94.06349159651751
+      },
+      {
+        "minute": 15,
+        "wet": "0%",
+        "retained": 0.49253634805051727,
+        "absorbed": 3.9534447648327222,
+        "capacity": 92.05940906120563
+      },
+      {
+        "minute": 30,
+        "wet": "0%",
+        "retained": 0.7909133338872287,
+        "absorbed": 8.061931653254804,
+        "capacity": 82.07908272628397
+      },
+      {
+        "minute": 60,
+        "wet": "0%",
+        "retained": 1.4249741875477608,
+        "absorbed": 16.149104871876187,
+        "capacity": 59.281069418605576
+      }
+    ],
+    "homes": 0
+  },
+  {
+    "weather": "Hujan deras",
+    "constant": [
+      {
+        "minute": 5,
+        "wet": "0%",
+        "retained": 4.721634837908948,
+        "absorbed": 2.525749266666605,
+        "capacity": 0
+      },
+      {
+        "minute": 15,
+        "wet": "4,2%",
+        "retained": 13.887431167847273,
+        "absorbed": 7.580149266666673,
+        "capacity": 0
+      },
+      {
+        "minute": 30,
+        "wet": "60,6%",
+        "retained": 27.00629671603308,
+        "absorbed": 15.161749266670784,
+        "capacity": 0
+      },
+      {
+        "minute": 60,
+        "wet": "88,2%",
+        "retained": 52.21191285970735,
+        "absorbed": 30.324949266664788,
+        "capacity": 0
+      }
+    ],
+    "regression": [
+      {
+        "minute": 5,
+        "wet": "0%",
+        "retained": 3.1583447160950757,
+        "absorbed": 4.10720574918403,
+        "capacity": 94.06349159651751
+      },
+      {
+        "minute": 15,
+        "wet": "0,5%",
+        "retained": 9.853115601431671,
+        "absorbed": 11.7433810420537,
+        "capacity": 71.74703509147291
+      },
+      {
+        "minute": 30,
+        "wet": "51,2%",
+        "retained": 22.927447190248913,
+        "absorbed": 19.635789297873014,
+        "capacity": 35.53215236440223
+      },
+      {
+        "minute": 60,
+        "wet": "88,3%",
+        "retained": 52.94238702674437,
+        "absorbed": 30.04856913306008,
+        "capacity": 33.27770690377778
+      }
+    ],
+    "homes": 57
+  },
+  {
+    "weather": "Sungai meluap",
+    "constant": [
+      {
+        "minute": 5,
+        "wet": "0,3%",
+        "retained": 1.9259155596244963,
+        "absorbed": 2.2487457726399165,
+        "capacity": 0
+      },
+      {
+        "minute": 15,
+        "wet": "1,8%",
+        "retained": 5.480162158600162,
+        "absorbed": 7.001618006683656,
+        "capacity": 0
+      },
+      {
+        "minute": 30,
+        "wet": "5,3%",
+        "retained": 10.654331254258725,
+        "absorbed": 14.225107105170231,
+        "capacity": 0
+      },
+      {
+        "minute": 60,
+        "wet": "18,4%",
+        "retained": 20.36578413029658,
+        "absorbed": 29.10381084025772,
+        "capacity": 0
+      }
+    ],
+    "regression": [
+      {
+        "minute": 5,
+        "wet": "0,3%",
+        "retained": 1.4383211449770512,
+        "absorbed": 2.7375327721989966,
+        "capacity": 94.06349159651751
+      },
+      {
+        "minute": 15,
+        "wet": "1,4%",
+        "retained": 3.6296842338122106,
+        "absorbed": 8.86761811214851,
+        "capacity": 80.9105286614658
+      },
+      {
+        "minute": 30,
+        "wet": "3,7%",
+        "retained": 8.135993799962751,
+        "absorbed": 16.79521649604736,
+        "capacity": 49.87434283956078
+      },
+      {
+        "minute": 60,
+        "wet": "20%",
+        "retained": 21.70289736599367,
+        "absorbed": 27.82003838150179,
+        "capacity": 34.07114362759285
+      }
+    ],
+    "homes": 17
+  }
+]

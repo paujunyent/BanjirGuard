@@ -1,0 +1,22 @@
+{
+  "MonsoonIntensity": 0.012429599999999924,
+  "TopographyDrainage": 0.012607466666666591,
+  "RiverManagement": 0.012515999999999925,
+  "Deforestation": 0.01238053333333326,
+  "Urbanization": 0.012549066666666591,
+  "ClimateChange": 0.01230826666666659,
+  "DamsQuality": 0.01229066666666659,
+  "Siltation": 0.012511733333333257,
+  "AgriculturalPractices": 0.012600799999999926,
+  "Encroachments": 0.012451999999999923,
+  "IneffectiveDisasterPreparedness": 0.012259199999999927,
+  "DrainageSystems": 0.01254986666666659,
+  "CoastalVulnerability": 0.012645333333333258,
+  "Landslides": 0.01236293333333326,
+  "Watersheds": 0.012375999999999924,
+  "DeterioratingInfrastructure": 0.012443466666666592,
+  "PopulationScore": 0.012547733333333259,
+  "WetlandLoss": 0.01246826666666659,
+  "InadequatePlanning": 0.012382399999999924,
+  "PoliticalFactors": 0.012471733333333257
+}

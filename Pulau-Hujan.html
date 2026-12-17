@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>BanjirGuard 4.5.2 • Pulau Hujan</title>
+<style>*{box-sizing:border-box} :root{--ink:#103958;--sea:#0166ae;--belt:272px;--shadow:0 5px 0 #16546a22,0 10px 26px #1557781a}
+body{margin:0;font:600 16px/1.4 "Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#79d6fd,#cbf4ff 43%,#90e6ee);height:100dvh;overflow:hidden}
+button,a,input{font:inherit}button,a{color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;text-decoration:none;background:#fff;box-shadow:0 3px 0 #1b597c33;border-radius:16px;padding:11px 16px;font-weight:800;cursor:pointer;transition:transform .15s,background .15s;touch-action:manipulation}
+button:hover,a:hover{background:#fff6ca;transform:translateY(-2px)}
+button:active,a:active{transform:translateY(2px)}
+button:disabled{opacity:.51;cursor:default;transform:none}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:4px solid #ff6d00;outline-offset:2px}
+svg{flex:none}button svg,a svg{height:23px;width:23px}h1,h2,h3,p{margin:0}p{line-height:1.52}
+.sea{position:fixed;inset:19% -15% -10%;border-radius:50% 50% 0 0 / 9% 9% 0 0;background:radial-gradient(ellipse at center,#35bcdc,#70e2ed 55%,#97eafa);box-shadow:0 -5px 0 #ebffff85}
+.home .sea{top:44%;background:radial-gradient(ellipse at 67% 40%,#38bdca,#4fcfe8 36%,#87ecf7 68%,#55d7f2)}
+.sea:after{content:"";position:absolute;inset:0;background-image:radial-gradient(ellipse 16px 2px at 43px 43px,#fff8 75%,transparent 90%),radial-gradient(ellipse 9px 2px at 133px 106px,#fff7 75%,transparent 90%),radial-gradient(ellipse 5px 2px at 64px 52px,#fff8 75%,transparent 90%);background-size:202px 142px;opacity:.64}
+.clouds{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.clouds i,.clouds i:before,.clouds i:after{position:absolute;width:175px;height:38px;border-radius:60px;background:#fff}
+.clouds i{opacity:.76;top:16%;left:-2%;animation:drift 15s infinite alternate ease-in-out}
+.clouds i:before,.clouds i:after{content:"";bottom:0;width:84px;left:24px;height:80px}
+.clouds i:after{height:61px;left:78px}
+.clouds i:nth-child(2){left:46%;top:10%;scale:.59;animation-delay:-10s}
+.clouds i:nth-child(3){left:auto;right:2%;top:20%;scale:1.1;animation-delay:-4s}
+@keyframes drift{to{transform:translateX(40px)}}
+body.raining{background:linear-gradient(#6b94c0,#b4dbf2 45%)}.raining .sea{filter:saturate(.74) brightness(.93)}
+header{display:flex;align-items:center;position:absolute;top:0;left:0;right:0;padding:15px 22px;z-index:3;gap:16px;pointer-events:none}
+header>*{pointer-events:auto}#top{display:flex;align-items:center;gap:10px;margin-left:auto}
+#home{padding:3px 12px 3px 5px;gap:0;font-size:21px;letter-spacing:-.8px;font-weight:1000}
+#home span{color:#0076b8}#home svg{width:36px;height:39px;margin-right:4px}
+#status{font-size:13px;max-width:230px}#map{position:absolute;inset:68px 0 76px var(--belt)}
+.home #map{inset:6% 0 2% 38%}
+#world{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;outline-offset:-6px}
+.home #world{cursor:default}
+#intro{position:absolute;left:7vw;top:50%;transform:translateY(-50%);width:36vw;max-width:510px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#00635f;background:#e5fff1;border-radius:30px;font-size:13px;padding:6px 13px;letter-spacing:.55px}
+h1{font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;font-size:clamp(62px,min(8.1vw,14vh),126px);font-weight:1000;letter-spacing:-.066em;line-height:.94;color:#123f66;margin:15px 0 24px;paint-order:stroke fill;-webkit-text-stroke:10px white;filter:drop-shadow(0 6px 0 #19669f44);width:fit-content}
+h1 span{color:#0776dc;display:block}
+#intro p{font-size:clamp(16px,1.5vw,22px);max-width:370px;line-height:1.4;color:#124567;text-wrap:balance}
+#playmenu{display:flex;flex-direction:column;gap:13px;margin-top:25px;width:min(308px,100%)}
+#playmenu button,.big{font-size:18px;padding:14px 20px;border-radius:19px;box-shadow:0 5px 0 #3889ae66,0 9px 24px #14668a26}
+#playmenu button svg:last-child{margin-left:auto}
+.yellow,#playmenu .yellow{background:#ffda44;box-shadow:0 5px 0 #e89916,0 8px 22px #14668a22;color:#49320a}.yellow:hover,#playmenu .yellow:hover{background:#ffe674}
+.blue{background:#056cce;box-shadow:0 4px 0 #064c94;color:white}.blue:hover{background:#105bab}
+.note{font-size:13px;color:#46647c;font-weight:600}
+.homenote{position:absolute;bottom:16px;right:24px;color:#175573;font-size:13px;background:#e2fcffbf;padding:5px 11px;border-radius:20px}
+.panel{background:#fff;border:3px solid #fff;border-radius:23px;box-shadow:var(--shadow)}
+#tray{position:absolute;top:80px;left:16px;width:var(--belt);padding:12px;max-height:calc(100dvh - 96px);overflow:auto;scrollbar-width:thin}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tray .row{justify-content:space-between}
+h2{font-size:23px;line-height:1.18;letter-spacing:-.65px}
+#tabs{display:flex;background:#e9f2f6;border-radius:14px;padding:4px;margin:12px 0 9px}
+#tabs button{flex:1;background:none;font-size:14px;box-shadow:none;padding:7px 0;border-radius:11px}
+#tabs .chosen{color:#fff;background:#1168bc}
+#pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.piece{font-size:12px;display:flex;flex-direction:column;background:#f0f7fb;box-shadow:none;border-radius:14px;gap:0;padding:2px 0 6px;touch-action:none;user-select:none;border:2px solid transparent;min-width:0;cursor:grab}
+.piece img{width:100%;max-height:68px;object-fit:contain;pointer-events:none}
+.piece.chosen,.chosen{border-color:#eea014;background:#fff3b9}
+#hint{background:#e9f7ff;border-radius:15px;line-height:1.36;padding:11px;margin-top:10px;font-size:14px}
+#tools{display:flex;justify-content:center;gap:6px;position:absolute;bottom:18px;left:calc(50% + var(--belt)/2);transform:translateX(-50%);align-items:center;white-space:nowrap}
+#tools button{padding:11px;border-radius:15px}
+#tools .yellow{padding:12px 18px;margin-left:10px}
+#tools .chosen{box-shadow:0 3px 0 #e89916}
+#guide{position:absolute;top:76px;left:calc(var(--belt) + 38px);right:16px;max-width:545px;margin:auto;padding:9px 14px;background:#fffdf1;border:3px solid #ffdc6b;display:flex;align-items:center;gap:12px;font-size:15px}
+#guide span{border-radius:50%;background:#ffdd49;padding:6px 10px}
+.guided #map{top:154px}
+#toast{position:absolute;bottom:94px;left:calc(50% + var(--belt)/2);transform:translateX(-50%);border-radius:14px;color:white;background:#103958;padding:8px 14px;text-align:center;pointer-events:none;z-index:6}
+#toast:empty{display:none}
+#ghost{position:fixed;pointer-events:none;z-index:7;background:#fff9;transform:translate(-50%,-100%);border-radius:16px}
+#ghost img{width:76px;display:block}
+dialog{width:min(460px,94%);border:0;border-radius:28px;background:#fff;padding:25px;box-shadow:0 14px 0 #14557d36;color:var(--ink);max-height:90dvh}
+dialog::backdrop{background:#0b365981;backdrop-filter:blur(4px)}
+dialog h2{font-size:27px;padding-right:30px;margin:10px 0}
+dialog p{margin:12px 0}
+dialog .close{position:absolute;top:12px;right:12px;background:#eef5fa;padding:8px;box-shadow:none}
+dialog .row{margin-top:18px}
+.choice{width:100%;margin:7px 0;justify-content:start;text-align:left;background:#e6f5fd;padding:12px;gap:15px}
+.choice svg{width:34px;height:34px;color:#0b74c3}
+.choice small{display:block;color:#426280;font-weight:500;font-size:14px;white-space:normal}
+.mascot{width:100%;height:128px;background:linear-gradient(#addefd,#effafe);border-radius:17px;margin-top:12px}
+#story p{font-size:17px}
+#stats{margin:14px 0}
+#stats p{font-size:14px;margin:10px 0 4px}
+#stats strong{font-size:32px;display:block;letter-spacing:-1px}
+progress{accent-color:#0a79d3;width:100%}
+#tray .wide{width:100%;margin:5px 0}
+@media(max-height:695px) and (min-width:801px){
+ .piece img{height:49px}#intro h1{font-size:70px}#playmenu{margin-top:16px}#tray{top:68px}
+}
+@media(max-width:950px){:root{--belt:239px}#status{display:none}#tools{gap:4px}#tools button{padding:9px}header{padding:10px}#intro{left:5vw}}
+@media(max-width:800px){
+ :root{--belt:0px}
+ header{padding:8px 9px;gap:6px}#home{font-size:16px;padding:2px 7px 2px 2px}#home svg{width:28px;height:32px}
+ #top{gap:6px}#top button,#top a{font-size:13px;padding:9px}#top svg{height:18px;width:18px}#top .hide{display:none}
+ .home #map{inset:24% 0 25%}#intro{inset:67px 0 auto;transform:none;text-align:center;width:100%;max-width:none}
+ #intro h1{font-size:clamp(36px,10vw,70px);margin:8px auto 12px;-webkit-text-stroke:6px white}h1 span{display:inline}
+ #intro p{font-size:15px;margin:auto;padding:0 12px}#intro .tag,.homenote{display:none}
+ #playmenu{position:fixed;bottom:4dvh;left:50%;transform:translateX(-50%);margin:0;width:min(320px,87vw)}
+ #playmenu button{padding:12px 20px;font-size:16px}
+ #map{inset:53px 0 250px}#guide{left:8px;right:8px;top:58px;padding:6px 9px;font-size:13px}
+ .guided #map{top:130px}
+ #tray{inset:auto 6px 7px;width:auto;max-height:186px;padding:7px 10px}
+ #tray>h2,#tray>.row h2,#tray>.row .note{display:none}
+ #tray .row{gap:0}#tabs{margin:0 0 4px;padding:2px}#tabs button{padding:4px}
+ #pieces{display:flex;overflow-x:auto;padding:1px;scrollbar-width:thin}
+ .piece{flex:none;width:65px;font-size:11px;padding:0 0 3px;touch-action:pan-x}
+ .piece img{height:49px}#hint{font-size:12px;padding:5px;margin-top:3px}
+ #tools{bottom:201px;width:100%;justify-content:center;gap:4px}
+ #tools button,#tools .yellow{padding:9px;font-size:13px;margin:0;border-radius:11px}
+ #tools svg{width:18px;height:18px}#toast{bottom:260px;width:85%}
+ #stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:4px}#stats strong{font-size:20px}#stats p{font-size:12px;margin:0}
+ .raining #tray>h2{font-size:17px;display:block}.raining #tray .wide{width:auto;padding:6px 10px;font-size:13px}
+}
+@media(max-width:420px){#tools svg{width:15px}#tools button{padding:8px 7px}#top{gap:4px}#top button{padding:8px}}
+@media(max-height:660px) and (max-width:800px){#intro p{display:none}.home #map{inset:23% 0 31%}#playmenu{gap:8px}#playmenu button{padding:8px 16px}#intro{top:55px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Pulau Hujan 4.1 */
+#sound{margin-left:auto;padding:10px;border-radius:50%}
+#sound[aria-pressed=false]{background:#dfeff7;color:#496678}
+#top{margin-left:0}
+#top:empty{display:none}
+#playmenu #quiz{background:#e2fff6;color:#006857}
+#playmenu #quiz:hover{background:#baffea}
+.gridSize,.piece small{font-size:11px;color:#356078;font-weight:800;line-height:1.35;letter-spacing:.2px}
+.gridSize{border-radius:20px;background:#e7f6ff;padding:4px 8px}
+.piece.chosen small{color:#805003}
+.piece img{height:clamp(43px,7.3vh,66px)}
+.piece{padding-bottom:4px}
+dialog:has(#exam){width:min(545px,94%);scrollbar-width:thin}
+dialog:has(#exam) #title{color:#076abb;margin:0 0 12px}
+#exam h1{font:900 23px/1.24 "Trebuchet MS",system-ui,sans-serif;letter-spacing:-.6px;color:var(--ink);filter:none;-webkit-text-stroke:0;margin:0}
+#exam h2{font-size:21px;padding:0;line-height:1.3}
+#exam .tag,#exam:has(.answers) h1{display:none}
+#exam .tip{border-radius:15px;background:#f1f8fc;padding:12px;font-size:13px;color:#49647b;margin:14px 0}
+#exam .answers{display:grid;gap:9px;margin-top:20px}
+#exam button{background:#e6f5fd;padding:10px 14px;font-size:15px;border-radius:14px;margin:4px 0}
+#exam button:hover{background:#fff1b1}
+#exam .answers button{text-align:left;justify-content:flex-start}
+#exam .answers button:before{content:"A";border-radius:50%;background:white;color:#076abb;min-width:30px;text-align:center;padding:5px}
+#exam .answers button:nth-child(2):before{content:"B"}
+#exam .answers button:nth-child(3):before{content:"C"}
+#exam .primary{background:#ffda44;color:#49320a}
+#exam summary{cursor:pointer;padding:9px 0}
+#exam table{width:100%;font-size:14px;text-align:left}
+#exam .panel{box-shadow:none;background:#f1f8fc;padding:6px 10px;justify-content:space-between;font-size:14px}
+#exam #question:focus{outline:0}
+@media(min-width:801px) and (max-width:1020px){
+ #tools .yellow{margin:0;padding:10px;font-size:14px}#tools button{padding:8px}#tools{gap:3px}#tools svg{width:20px}
+ #tray h2{font-size:19px}.gridSize{font-size:10px;padding:3px 5px}
+}
+@media(max-width:800px){
+ #sound{padding:8px}#sound svg{width:18px;height:18px}
+ .gridSize{display:none}
+ .piece img{height:39px}.piece small{font-size:10px}
+ #tools{gap:3px}
+ #tools button,#tools .yellow{padding:8px}
+ .home #map{inset:170px 0 203px}
+ #tray{max-height:189px}
+ #hint{font-size:11px;padding:4px}
+}
+@media(max-width:430px){
+ #tools button{padding:8px 7px}#tools .yellow{font-size:12px;padding:8px;gap:4px}
+ #tools svg{width:16px}
+ #playmenu{gap:10px}
+ #playmenu button{padding:11px 18px}
+}
+@media(max-width:389px){
+ #tools button{padding:7px 6px}#tools .yellow{padding:8px 6px}#tools .yellow svg{display:none}
+ #top button{gap:3px;font-size:12px;padding:7px}
+ #home{font-size:14px}
+}
+@media(max-height:660px) and (max-width:800px){.home #map{inset:115px 0 170px}#playmenu button{padding:7px 16px}}
+@media(max-height:600px) and (min-width:801px){
+ #intro{top:55%}#intro .tag{display:none}#intro h1{font-size:54px;margin:8px 0 12px}
+ #playmenu{gap:9px}#playmenu button{padding:9px 16px}
+}
+@media(max-height:485px) and (min-width:550px){
+ .home #map{inset:42px 0 4px 40%}
+ #intro{top:60px;left:4%;width:38%;transform:none}
+ #intro .tag,#intro p,.homenote{display:none}
+ #intro h1{font-size:36px;margin:0 auto 10px;white-space:nowrap;-webkit-text-stroke:5px white}
+ #intro h1 span{display:inline}
+ #playmenu{position:static;width:100%;transform:none;margin:0;gap:7px}
+ #playmenu button{padding:7px 15px;font-size:14px}
+}
+
+
+@media(max-width:400px){
+ #tools{gap:3px;padding:0 4px}
+ #tools button{padding:8px 6px}
+ #tools .yellow{font-size:12px;padding:8px 6px}
+ #tools .yellow svg{display:none}
+}
+@media(max-width:355px){
+ #tools button{padding:7px 5px}
+ #tools button svg{width:14px}
+ #tools .yellow{font-size:11px;padding:8px 4px}
+ #top button{font-size:11px;padding:6px}
+ header{gap:4px;padding-inline:5px}
+}
+
+/* 4.2 • controls, recommendation and maintenance */
+[hidden],.home #back{display:none!important}
+#back,#dialogBack{font-size:15px;background:#fff;color:#135683;font-weight:900;gap:6px}
+#dialogBack{background:#eaf5fc;font-size:14px;padding:7px 12px;box-shadow:none;margin-bottom:6px}
+#advisor{background:#075b9e;color:white}
+#advisor:hover{background:#134777}
+#trash,.blocked{background:#fff0d3;color:#854211}
+.blocked{padding:10px;border-radius:14px;font-size:14px}
+#trash{gap:6px}
+#grate{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:15px 10px;background:repeating-linear-gradient(90deg,#3b6881 0 8px,#204862 8px 14px);border-radius:19px;border:5px solid #7fa0ac}
+#grate button{background:#fff7df;padding:12px 2px;flex-direction:column;font-size:14px;border-radius:12px;gap:3px}
+#grate span{font-size:32px}
+#grate button:disabled{color:#e0ffe4;opacity:1;background:#137669cc;font-size:22px}
+#cleanStatus{color:#006868;font-weight:800}
+.option img{width:56px;height:56px;object-fit:contain}
+.option{gap:10px;padding:11px 10px}
+.option svg{width:19px;margin-left:auto}
+.option .gain{font-size:13px;color:#006950;font-weight:800;margin-top:3px}
+#recommendation{position:absolute;left:calc(50% + var(--belt)/2);transform:translateX(-50%);top:78px;display:flex;align-items:center;gap:10px;padding:10px 12px;width:min(590px,calc(100% - var(--belt) - 60px));border-color:#ffdb52}
+#recommendation small{display:block;line-height:1.3;color:#426280}
+#recommendation div{flex:1}
+#recommendation button{font-size:14px;padding:10px}
+#cancelAI{background:#ecf6ff;box-shadow:none}
+@media(max-width:1100px){#status{display:none}header{gap:8px;padding-inline:10px}}
+@media(max-width:800px){
+ body:not(.home) #home{display:none}
+ #back{font-size:14px;padding:8px}
+ #top button{gap:4px}
+ #recommendation{width:96%;top:54px;font-size:13px;gap:5px;padding:6px 8px}
+ #recommendation button{padding:7px;font-size:12px}
+ #recommendation small{font-size:12px}
+}
+@media(max-width:495px){
+ header{gap:4px;padding-inline:6px}
+ #top button{padding:8px 7px}
+ #back{font-size:19px;padding:4px 9px}
+ #back span,#new svg{display:none}
+ #grate button{font-size:12px}
+ .option img{width:40px}
+}
+@media(max-width:367px){
+ #advisor svg,#trash span{display:none}
+ #top button{padding:7px 6px}
+ #recommendation small{font-size:11px}
+}
+
+#afterAI{margin-top:14px;width:100%;background:#075b9e}
+#exam .answers button{line-height:1.32}
+#exam #question{font-size:19px}
+@media(max-width:495px){#exam #question{font-size:17px}#exam .answers button{font-size:14px;padding:9px}#exam .answers{gap:6px;margin-top:12px}}
+
+/* Ruru and the field notebook */
+#advisor,#afterAI{background:#075687;color:white;padding:5px 14px 5px 5px;border:2px solid #fff7dc}
+#advisor:hover,#afterAI:hover{background:#0b729d}
+.ruru{display:block;flex:none;width:48px;height:49px;filter:drop-shadow(0 2px 0 #42252a21)}
+#advisor .ruru,#afterAI .ruru{width:38px;height:38px;margin:-2px 0}
+.ruru .blink,.ruru .beak{transform-box:fill-box;transform-origin:center}
+.ruru .blink{animation:owlBlink 5.3s infinite}
+@keyframes owlBlink{0%,92%,98%,100%{transform:scaleY(1)}95%{transform:scaleY(.055)}}
+.speaking .beak{animation:chirrup .19s ease-in-out infinite alternate}
+.speaking .ruru{animation:nod .72s ease-in-out infinite alternate}
+@keyframes chirrup{to{transform:scaleY(1.55) translateY(1px)}}
+@keyframes nod{to{transform:translateY(-3px) rotate(-4deg)}}
+dialog:has(.talk){width:min(525px,95%);background:#fffdfa}
+dialog:has(.talk) #title{font-size:21px;margin:5px 0 14px}
+.talk{display:flex;gap:8px;align-items:center;border-radius:19px;padding:15px 9px 10px 4px;background:linear-gradient(#b4e7fa 0%,#f5fadd 69%,#b4de81 70%,#81bf68)}
+.talk .ruru{width:24%;height:auto;max-width:114px}
+.bubble{position:relative;flex:1;font-size:15px;line-height:1.36;font-weight:700;color:#503324;background:#fff2d1;border:3px solid #92502f;box-shadow:inset 0 0 0 3px #ffdb86,0 3px 0 #673c2c66;border-radius:12px;padding:20px 14px 16px}
+.bubble b{position:absolute;top:-14px;left:9px;background:#844323;color:#fff8d2;border:2px solid #ffc670;border-radius:9px;padding:2px 15px;font-size:15px;letter-spacing:.4px}
+.bubble .typed{position:absolute;inset:20px 14px 16px}
+.ghostText{opacity:0}
+.caret{position:absolute;color:#ac5a30;right:12px;bottom:2px;font-size:11px}
+.speaking .caret{display:none}
+.speaking{cursor:pointer}
+#trash .count{padding:0 5px;min-width:18px;border-radius:8px;background:#873e13;color:white}
+#guide{max-width:675px;line-height:1.3}
+#guide span{white-space:nowrap;border-radius:12px}
+#guide button{font-size:14px;padding:8px 10px}
+#guide div{flex:1}
+#recommendation .ruru{width:50px;height:50px}
+@media(max-width:1150px){#trash .cleanLabel{display:none}}
+@media(max-width:800px){
+ #advisor .ruru{width:32px;height:32px;display:block}
+ #top #advisor{padding:2px 8px 2px 2px}
+ #guide{gap:6px;font-size:12px}
+ #guide button{font-size:12px;padding:8px 6px}
+ .guided #map{top:145px}
+ #recommendation .ruru{width:33px;height:38px}
+}
+@media(max-width:495px){
+ dialog:has(.talk){padding:17px}
+ .bubble{font-size:13px}
+ .talk{gap:2px}
+ #advisor{font-size:12px}
+ #top #trash{gap:3px;padding-inline:6px}
+ #top #trash .count{display:block}
+}
+@media(max-width:355px){#top #advisor{font-size:0;gap:0;padding-right:2px}#guide span{font-size:10px;padding:5px}}
+@media(prefers-reduced-motion:reduce){.ruru,.blink,.beak{animation:none!important}}
+
+/* Immediate quiz responses are labelled as well as coloured. */
+body .answers button:disabled{opacity:1;cursor:default;transform:none}
+body .answers button:disabled:not(.wrongChoice,.rightChoice){opacity:.7}
+body .answers button.rightChoice:disabled{color:#0b5a38!important;background:#cff6d9!important;box-shadow:inset 0 0 0 2px #1f965c!important}
+body .answers button.wrongChoice:disabled{color:#962531!important;background:#ffe2e2!important;box-shadow:inset 0 0 0 2px #d34953!important}
+.answers button strong{margin-left:auto;font-size:20px;font-weight:900}
+#feedback{margin-top:14px;border-radius:13px;background:#eff7fc;padding:11px 13px;font-size:15px;color:#153d59}
+#feedback p{margin:4px 0 0;line-height:1.36}
+#feedback.correct b{color:#127243}
+#feedback.incorrect b{color:#a12832}
+#exam #continueQuiz,#continueQuiz{display:block;margin:12px 0 4px auto}
+
+/* The learning path shares the island's sky, sea and object models. */
+.journey #map,.journey .sea{display:none}
+.journey{background:linear-gradient(180deg,#79d6fc,#ccf5ff 30%,#8ce8f6 70%,#38bfdd)}
+.journey .clouds i{top:13%}
+.journey .clouds i:nth-child(2){top:6%}
+#trail{position:absolute;inset:72px 0 0;display:flex;flex-direction:column;isolation:isolate}
+.trailTitle{align-self:center;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px 16px;text-align:left;z-index:1}
+.trailTitle h2{font-size:clamp(27px,3.15vw,54px);letter-spacing:-.052em;line-height:1.12;font-weight:1000;color:#0c4573;paint-order:stroke fill;-webkit-text-stroke:6px white;filter:drop-shadow(0 3px 0 #21719135);margin-bottom:5px}
+.trailTitle .ruru{width:clamp(65px,6vw,96px);height:auto}
+.trailTitle p{font-size:clamp(14px,1.16vw,19px);color:#174d6b}
+.ocean{position:relative;flex:1;min-height:0;background:linear-gradient(180deg,#7ceaf4,#34cce4 45%,#1e9fda 95%);border-top:4px solid #efffff;box-shadow:0 -6px 0 #ffffff50,inset 0 10px 18px #cbffff78}
+.ocean:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(114deg,#fff0 0%,#fff2 10%,#fff0 12%,#fff0 16%,#fff2 18%,#fff0 20%,#fff0 29%);mask-image:linear-gradient(black,transparent 88%)}
+.shoal{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.shoal .reef{position:absolute;bottom:0;width:100%;height:30%}
+.shoal i{position:absolute;aspect-ratio:1;border:1.5px solid #eaffffb0;border-radius:50%;box-shadow:inset 0 2px 4px #fff7,0 2px 3px #03698d30;background:radial-gradient(ellipse at 27% 21%,#fffe 4%,#fff0 17%);animation:driftUp 5s ease-in-out alternate infinite}
+@keyframes driftUp{to{translate:5px -18px}}
+.fish{position:absolute;color:#03669445}
+#riverScroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#d4fcff #03619444;cursor:grab;touch-action:pan-x pinch-zoom;outline-offset:-5px}
+#riverScroll:active{cursor:grabbing}
+#course{height:100%;position:relative;user-select:none}
+#dashes{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:10 13;pointer-events:none}
+#dashes .shadowPath{stroke:#077bae88;stroke-width:7;transform:translateY(2px)}
+#course .station{position:absolute;background:none;border:0;box-shadow:none;padding:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;width:var(--diam);height:var(--diam);border-radius:50%;transform:translate(-50%,-50%);touch-action:pan-x pinch-zoom}
+.station .orb{position:relative;border-radius:50%;width:100%;height:100%;flex:none;display:grid;place-items:center;border:3px solid #e9ffff;box-shadow:inset -5px -9px 9px #428eed7a,inset 5px 5px 9px #fff,0 9px 2px -4px #00699a44,0 9px 21px #04477940;transition:transform .22s;background:radial-gradient(ellipse at 60% 68%,#fff8 3%,transparent 51%),radial-gradient(circle at 53% 45%,#bbfeffb8 31%,#8de7f2b8 52%,#b6e7ff 62%,#e4c7ff 70%,#fff 80%)}
+.station .orb{background-color:#a6edfc}.station:nth-of-type(3n) .orb{background-color:#ceb3fa}
+.station:nth-of-type(3n+2) .orb{background-color:#75f9bb}
+.orb:before,.orb:after{content:"";position:absolute;z-index:2;pointer-events:none}
+.orb:before{width:29%;height:12%;left:12%;top:12%;background:white;transform:rotate(-39deg);border-radius:100%;box-shadow:calc(.195 * var(--diam)) calc(.025 * var(--diam)) 0 calc(-.024 * var(--diam)) #fff}
+.orb:after{inset:5%;border-radius:50%;border-bottom:4px solid #fff9;transform:rotate(-30deg)}
+.orb img,.orb .ruru{width:74%;height:74%;position:absolute;object-fit:contain;filter:drop-shadow(0 5px 3px #0067a042);pointer-events:none}
+.orb b{position:absolute;top:-5%;right:-6%;border:3px solid white;color:#fff;background:#116cba;border-radius:50%;width:31%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(13px,1.3vw,20px);box-shadow:0 3px 0 #03689744;z-index:3}
+.bubbleLabel{position:absolute;top:calc(100% + 13px);border-radius:22px;padding:7px 14px;white-space:nowrap;color:#0c4267;background:#f2ffff;box-shadow:0 4px 0 #04689948;font-size:clamp(14px,1.2vw,20px);line-height:1.25}
+.station.here .orb{box-shadow:inset 0 0 16px #fff6c3,0 0 0 5px #ffd345,0 0 0 9px #fff6,0 10px 20px #11689b66}
+.station.here .bubbleLabel,.station.here b{background:#ffda44;color:#593d05}
+.station.done .orb{border-color:#abffcc}
+.station.done b{background:#038765}
+.station.done .bubbleLabel{color:#006149;background:#dafff2}
+.station:hover .orb,.station:focus-visible .orb{transform:scale(1.07) translateY(-4px)}
+.station:active .orb{transform:scale(.94)}
+.trailFoot{display:flex;align-items:center;background:#effcff;padding:18px max(4vw,20px) 22px;gap:4vw;box-shadow:0 -3px 15px #026d9630;z-index:2}
+.scrollKeys{display:flex;gap:8px}
+.scrollKeys button{background:#d8f3ff;border:1px solid #acd9ee;width:48px;height:46px;font-size:24px;padding:0;color:#0667ae}
+.scrollKeys button:hover{background:#fff}
+.meter{flex:1;min-width:0}
+.meter>div:first-child{display:flex;justify-content:space-between;margin-bottom:6px;font-size:15px}
+#journeyCount{color:#0667ae}
+.track{height:12px;background:#d4ecf6;border-radius:20px;overflow:hidden;box-shadow:inset 0 2px 2px #0b60942b}
+#trackFill{display:block;height:100%;background:linear-gradient(#13cda1,#06a78b);border-radius:20px;transition:width .3s}
+#jump{min-width:162px}
+dialog:has(#fieldLab){width:min(860px,96%);padding:20px 24px;max-height:94dvh;scrollbar-width:thin}
+.labHeader{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#0876ac}
+#returnPath{padding:7px 12px;background:#e6f6ff;font-size:14px;box-shadow:none}
+#fieldLab h2{margin:12px 0 6px}
+#fieldLab>p{margin:4px 0 12px}
+#trialButtons{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+#trialButtons button,.decide button{background:#ebf5fb;padding:9px 14px;font-size:15px;border-radius:13px}
+#trialButtons button.tried:after{content:"✓";font-weight:900}
+#trialButtons button[aria-pressed=true]{background:#006bb8;color:white}
+.trialGrid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+#sceneBox{background:linear-gradient(#c7f7ff,#67dbea);border-radius:17px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center}
+#trialCity{width:100%;display:block;min-width:0;object-fit:contain}
+.trialActions{display:flex;gap:6px;justify-content:center;padding:5px 0 10px}
+.trialActions button{font-size:13px;padding:6px 10px}
+.numbers{border-radius:18px;padding:16px 14px;background:#eef8fc;display:flex;flex-direction:column;justify-content:center}
+.numbers table{border-collapse:collapse;font-size:14px;margin:9px 0;text-align:right;font-variant-numeric:tabular-nums}
+.numbers th:first-child{text-align:left}
+.numbers td,.numbers th{padding:6px 3px;border-bottom:1px solid #c6e1ed}
+.numbers .diff{color:#075a9c;background:#d1ebff;font-weight:900}
+.numbers small{font-size:12px;line-height:1.4;color:#365d75}
+.coach{display:flex;align-items:center;gap:12px;background:#fff5ce;border-radius:15px;margin-top:14px;padding:10px 14px;font-size:15px}
+#checkLab h3{font-size:17px;margin:14px 0 9px}
+.decide,.labEnd{display:flex;gap:9px}
+.decide button{flex:1;text-align:left;justify-content:flex-start}
+.decide .no{background:#ffd8d8;color:#8a2331;opacity:1}
+.decide .yes{background:#c8f5db;color:#07593a;opacity:1}
+.labEnd{margin-top:12px;justify-content:flex-end;padding-bottom:7px}
+@media(max-width:800px){
+ #trail{top:58px}.trailTitle{padding-bottom:14px;gap:9px}.trailTitle h2{font-size:26px;-webkit-text-stroke-width:4px}.trailTitle .ruru{width:52px;height:58px}
+ .trailTitle p{font-size:13px;line-height:1.35}
+ .trailFoot{padding:12px 14px 17px;gap:12px}.scrollKeys button{width:36px;height:38px;font-size:21px}
+ #jump{font-size:14px;padding:10px 12px;min-width:100px}
+ .meter>div:first-child{font-size:13px}
+ .bubbleLabel{font-size:13px;padding:7px 10px}
+}
+@media(max-width:630px){
+ .meter b{display:none}.trailFoot{gap:9px;padding-inline:10px}.scrollKeys{gap:4px}
+ .trailTitle h2{font-size:24px}
+ dialog:has(#fieldLab){padding:14px}
+ .trialGrid{grid-template-columns:1fr;gap:9px}
+ #trialCity{max-height:24vh}
+ .trialActions{padding:3px 0 7px}
+ #fieldLab h2{font-size:22px}
+ #fieldLab>p,.numbers,#checkLab h3{font-size:14px}
+ #trialButtons button,.decide button{font-size:13px;padding:8px}
+ .numbers{padding:9px 12px}
+ .numbers table{margin:4px 0;font-size:13px}
+ .numbers td,.numbers th{padding:3px}
+ .coach{font-size:13px}
+ .coach .ruru{width:38px;height:42px}
+}
+@media(max-height:530px){
+ #trail{top:54px}.trailTitle p,.trailTitle .ruru{display:none}.trailTitle{padding-bottom:8px}.trailTitle h2{font-size:22px}
+ .trailFoot{padding-block:7px 10px}.trailFoot button{max-height:32px;font-size:13px}
+ .bubbleLabel{top:calc(100% + 6px);padding:4px 9px;font-size:12px}
+}
+
+
+#soilStatus,.soilReport{background:#e6f7f2;color:#11594e;border-radius:13px;padding:10px 12px;font-size:13px}
+#soilStatus>div:first-child,.soilReport>div{display:flex;justify-content:space-between;gap:4px}
+.soilBar{margin-top:5px;border-radius:6px;background:#c3e6dd;overflow:hidden}
+.soilBar i{display:block;background:#068472;height:7px}
+.soilReport{margin:10px 0}
+.soilReport svg{display:block;width:100%}
+.soilReport p{margin:5px 0 9px}
+.soilReport small{color:#245850;font-size:12px}
+.wetNote{margin-top:7px}
+@media(max-width:800px){
+ #soilStatus{margin-top:5px;padding:4px 8px;font-size:12px}
+ .wetNote{font-size:11px;margin-top:3px}
+ .soilBar{margin-top:2px}
+ .soilBar i{height:5px}
+ .raining #stats p{margin:3px 0 0}
+}
+/* Rotation is part of the object tray. Camera controls stay in the bottom bar. */
+#rotateRow{display:flex;gap:5px;margin:10px 0}
+#rotateRow button{flex:1;white-space:nowrap;padding:8px 1px;gap:4px;font-size:13px;border-radius:12px;box-shadow:0 2px 0 #bedfec;background:#e4f5ff;color:#075687}
+#rotateRow svg{width:17px;height:17px}
+#rotateRow #rotatePiece{color:white;background:#1168bc;box-shadow:0 2px 0 #07497c}
+#rotateRow button.chosen{background:#ffdc49;color:#583900;box-shadow:0 2px 0 #e89916}
+#rotateRow button:hover:not(:disabled){filter:brightness(.96)}
+#rotateRow+#tabs{margin-top:0}
+@media(min-width:801px) and (max-height:860px){
+ #tray:has(#rotateRow) .piece img{height:clamp(34px,calc(24vh - 136px),57px)}
+ #tray:has(#rotateRow) #hint{padding:7px;font-size:13px;margin-top:7px}
+}
+@media(max-width:950px){#rotateRow button{font-size:12px}}
+@media(max-width:800px){
+ #rotateRow{margin:0 0 5px}
+ #rotateRow button{padding:5px}
+ #tray:has(#rotateRow) #hint{line-height:1.2;padding:2px 4px}
+ #tray:has(#rotateRow) .piece img{height:34px}
+}
+
+/* Direct editing of a placed object */
+kbd{font:800 12px system-ui;border:1px solid currentColor;border-bottom-width:2px;border-radius:5px;padding:0 5px;margin-left:4px}
+#actions:not([hidden]){position:fixed;z-index:4;background:#103958;color:white;border:3px solid white;border-radius:19px;padding:6px 7px 9px;box-shadow:0 4px 0 #12477555,0 7px 18px #10395840}
+#selectionName{text-align:center;font-size:13px;line-height:20px;margin-bottom:4px}
+#actions>div:last-child{display:flex;gap:7px}
+#actions button{height:44px;padding:0 10px;border-radius:12px;gap:5px}
+#actions button:hover{transform:none;filter:brightness(1.06)}
+#finishTurn{background:#0e956a;color:white;box-shadow:0 3px 0 #046141;min-width:44px}
+#pieces.selecting .chosen{background:#f0f7fb;box-shadow:none;border-color:transparent;color:var(--ink)}
+@media(pointer:coarse){kbd{display:none}}
+</style>
+</head>
+<body class="home">
+<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="sea" aria-hidden="true"></div>
+<header>
+<button id="back" aria-label="Kembali" title="Kembali">← <span>Kembali</span></button>
+<button id="home" aria-label="Menu utama"><svg viewBox="0 0 42 46" width="40"><path d="M21 1Q3 18 3 28a18 17 0 0 0 36 0Q39 18 21 1" fill="#0a85e7" stroke="#fff" stroke-width="3"/><path d="M11 24q10-11 20 0v10H11" fill="#fff"/><path d="M18 34v-6h6v6" fill="#feae23"/></svg>Banjir<span>Guard</span></button>
+<div id="status" aria-live="polite"></div>
+<button id="sound" aria-label="Suara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path/></svg></button>
+<div id="top"></div>
+</header>
+<main>
+<div id="map"><canvas tabindex="0" id="world" aria-label="Pulau. Pilih benda, gunakan panah dan Enter untuk memasang."></canvas></div>
+<div id="ui"></div>
+<div id="toast" role="status"></div>
+<div id="ghost" hidden></div>
+</main>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<script type="module">
+// Generated by ai/train-infiltration.py from UMY field measurements.
+const infiltrationModel={"slope": -0.025848831958515214, "first": 5, "plateau": 30}
+
+const {soilKinds,soilFactor}=(()=>{
+// Only soil-backed land gets a learned time profile. Infrastructure keeps
+// its own design capacity. The hardware of drains and wells is unchanged.
+const soilKinds=new Set(['grass','field','tree','garden','rice','hill','forest','orchard','play'])
+const {slope,first,plateau}=infiltrationModel
+function relativeRate(minutes){
+ return 1+slope*(Math.min(plateau,Math.max(first,minutes))-first)
+}
+// Preserve the old nominal one-hour capacity under a continuous water supply.
+// The solver evaluates capacity at the start of each quarter-minute.
+let meanFactor=0
+for(let i=0;i<240;i++)meanFactor+=relativeRate(i/4)/240
+const soilFactor=minutes=>relativeRate(minutes)/meanFactor
+;return {soilKinds,soilFactor}})();
+
+// Equal-area cells. Vertical quantities are mm of water per cell.
+// [label, group, infiltration (mm/h), ground offset (mm), explanation]
+const items={
+ grass:['Rumput',1,38,0,'Tanah berumput menyerap sebagian air.'],
+ house:['Rumah',0,2,0,'Air dari atap jatuh ke tanah di petak ini.'],
+ school:['Sekolah',0,3,0,'Bisakah kamu menjaga halaman sekolah tetap kering?'],
+ shop:['Toko',0,2,0,'Tambahkan taman di dekat atap toko.'],
+ tower:['Apartemen',0,1,0,'Atapnya lebar. Siapkan jalan keluar untuk air.'],
+ road:['Jalan',0,0,0,'Jalan rapat membuat air mengalir ke tetangga.'],
+ concrete:['Beton',0,0,0,'Air tidak meresap melalui beton di permainan ini.'],
+ field:['Lapangan',0,22,0,'Lapangan masih bisa menyerap sebagian air.'],
+ beach:['Pasir',1,55,0,'Air mudah meresap di pasir dalam percobaan ini.'],
+ tree:['Pohon',1,76,0,'Tanah di sekitar akar bisa menyerap lebih banyak air.'],
+ garden:['Taman',1,95,-5,'Taman cekung menangkap air agar sempat meresap.'],
+ rice:['Sawah',1,46,-16,'Sawah rendah bisa menampung air.'],
+ hill:['Bukit',1,38,95,'Air mengalir turun dari bukit.'],
+ pond:['Kolam',2,12,-160,'Kolam menampung air sampai penuh.'],
+ river:['Sungai',2,0,-70,'Sambungkan sungai sampai tepi pulau untuk membuang air.'],
+ bridge:['Jembatan',2,0,-70,'Air mengalir di bawah jembatan seperti di sungai.'],
+ drain:['Selokan',2,0,-12,'Sampah menyumbat kisi. Tekan tombol sampah untuk membersihkan semua selokan.'],
+ wall:['Tanggul',2,0,145,'Tanggul membelokkan air. Periksa sisi lainnya juga!'],
+ hospital:['RS',0,3,0,'Jaga agar akses rumah sakit tidak tergenang.'],
+ market:['Pasar',0,4,0,'Atap kios membatasi air yang meresap.'],
+ bus:['Halte',0,2,0,'Coba tambahkan selokan di dekat halte.'],
+ forest:['Hutan',1,88,8,'Tanah berhutan menyerap air di area yang luas.'],
+ orchard:['Kebun',1,62,0,'Tanah di sela pohon buah membantu resapan.'],
+ play:['Area main',1,43,0,'Pasir di bawah ayunan membantu resapan.'],
+ basin:['Waduk',2,8,-230,'Waduk menampung aliran di cekungan luas.'],
+ marsh:['Rawa',2,48,-52,'Tanah rendah menampung aliran dan menyerap sebagian air.'],
+ well:['Sumur',2,135,-18,'Sumur resapan membantu air masuk ke tanah di satu petak.'],
+ clear:['Selokan bersih',3,0,-12,'Air dapat keluar melalui kisi yang bersih.']
+}
+const N=25,C=N*N,MID=(N-1)/2,xy=i=>[i%N-MID,Math.floor(i/N)-MID]
+const target=MID*N+MID,source=6
+const sizes={tower:[2,2],garden:[3,2],rice:[4,2],hill:[4,2],field:[2,3],shop:[2,1],
+ school:[2,2],hospital:[3,2],market:[3,2],bus:[2,1],forest:[3,3],orchard:[3,2],play:[2,2],basin:[3,3],marsh:[2,2]}
+// Old saves have plain keys. Only a rotated object's anchor gets a ~1, ~2 or ~3 suffix.
+const plain=k=>typeof k==='string'&&k.includes('~')?k.split('~')[0]:k
+const quarter=k=>typeof k==='string'&&k.includes('~')?Number(k.split('~')[1]):0
+const canTurn=k=>Object.hasOwn(sizes,plain(k))||buildings.includes(plain(k))||plain(k)==='bridge'
+function turned(k,steps=1){
+ if(!canTurn(k))return k
+ const n=((quarter(k)+steps)%4+4)%4
+ return plain(k)+(n?'~'+n:'')
+}
+const legalKey=k=>typeof k==='string'&&(Object.hasOwn(items,k)||/^[a-z]+~[123]$/.test(k)&&canTurn(k))
+function size(k){
+ const [w,h]=sizes[plain(k)]||[1,1]
+ return quarter(k)%2?[h,w]:[w,h]
+}
+// Flood coverage uses the whole board, including permanent water in the denominator.
+const coverage=wet=>(100*wet/C).toLocaleString('id-ID',{maximumFractionDigits:1})+'%'
+const channels=['river','bridge','pond','basin','marsh']
+const buildings=['house','school','tower','shop','market','hospital','bus']
+// An object's north-west cell owns its label. All other cells refer to that index.
+const rootAt=(a,i)=>a[i]?.startsWith?.('@')?Number(a[i].slice(1)):i
+const pieceAt=(a,i)=>a[rootAt(a,i)]
+const keyAt=(a,i)=>plain(pieceAt(a,i))
+function cells(i,k){
+ const [w,h]=size(k)
+ if(!Number.isInteger(i)||i<0||i%N+w>N||i+(h-1)*N>=C)return []
+ return Array.from({length:w*h},(_,j)=>i+j%w+Math.floor(j/w)*N)
+}
+function stamp(a,i,k){
+ for(const j of cells(i,k))a[j]=j===i?k:'@'+i
+}
+function valid(a){
+ if(!Array.isArray(a)||a.length!==C)return false
+ const seen=new Set()
+ for(let i=0;i<C;i++){
+  if(seen.has(i))continue
+  if(!legalKey(a[i]))return false
+  const area=cells(i,a[i])
+  if(!area.length)return false
+  for(const j of area){
+   if(seen.has(j)||j!==i&&a[j]!=='@'+i)return false
+   seen.add(j)
+  }
+ }
+ return seen.size===C
+}
+// Atomic edits. A drag to another object can swap equal rectangles.
+function edit(a,i,k,from=-1){
+ if(k==='erase')k='grass'
+ const area=cells(i,k)
+ if(!area.length||!legalKey(k))return null
+ const old=rootAt(a,from),dest=rootAt(a,i),other=a[dest]
+ const hit=new Set(area.map(j=>rootAt(a,j)))
+ const swap=from>=0&&old!==dest&&other!=='grass'&&dest===i&&size(k).join()===size(other).join()
+ if(from>=0&&!swap&&[...hit].some(j=>j!==old&&a[j]!=='grass'))return null
+ if(from>=0)hit.add(old)
+ const next=a.slice()
+ for(const r of hit)for(const j of cells(r,a[r]))next[j]='grass'
+ if(swap)stamp(next,old,other)
+ stamp(next,i,k)
+ return next
+}
+// Preserve the north-west corner. A turn must never demolish a neighbour.
+function turnInPlace(a,i){
+ const root=rootAt(a,i),k=a[root]
+ if(!canTurn(k))return null
+ const next=turned(k),zone=cells(root,next)
+ if(!zone.length||zone.some(j=>rootAt(a,j)!==root&&a[j]!=='grass'))return null
+ return edit(a,root,next,root)
+}
+function affected(a,water){
+ const wet=new Set()
+ for(let i=0;i<C;i++)if(water[i]>=20&&buildings.includes(keyAt(a,i)))wet.add(rootAt(a,i))
+ return wet.size
+}
+function expand(a){
+ if(valid(a))return a
+ if(!Array.isArray(a)||a.length!==121||!a.every(k=>typeof k==='string'&&Object.hasOwn(items,k)))return null
+ const result=Array(C).fill('grass')
+ // Preserve object counts, prioritising larger footprints near the original coordinates.
+ const area=k=>size(k)[0]*size(k)[1]
+ const indices=Array.from(result.keys())
+ for(const i of [...a.keys()].sort((i,j)=>area(a[j])-area(a[i]))){
+  if(a[i]==='grass')continue
+  const dist=j=>(j%N-2*(i%11)-1)**2+(Math.floor(j/N)-2*Math.floor(i/11)-1)**2
+  const j=indices.sort((p,q)=>dist(p)-dist(q)||p-q).find(j=>{
+   const zone=cells(j,a[i]);return zone.length&&zone.every(x=>result[x]==='grass')
+  })
+  if(j===undefined)return null
+  stamp(result,j,a[i])
+ }
+ return result
+}
+const storms=[
+ ['Gerimis',18,0,'Hujan kecil. Ke mana air menghilang?'],
+ ['Hujan deras',88,0,'Begitu banyak air turun. Mana yang lebih basah, beton atau rumput?'],
+ ['Sungai meluap',42,5200,'Ada kiriman air dari arah tanda Hulu. Buat jalan air ke tepi pulau.']
+]
+function template(mode='village'){
+ const a=Array(C).fill('grass')
+ if(mode==='blank')return a
+ const put=(x,y,k)=>{
+  const i=y*N+x
+  if(!cells(i,k).length||cells(i,k).some(j=>a[j]!=='grass'&&size(keyAt(a,j)).some(d=>d>1)))throw Error('Tapak kampung bertumpuk di '+x+','+y)
+  stamp(a,i,k)
+ }
+ for(let y=0;y<N;y++){
+  put(source,y,'river')
+  for(const x of [9,17])put(x,y,'road')
+ }
+ for(const y of [5,11,18])for(let x=0;x<N;x++)put(x,y,x===source?'bridge':'road')
+ for(let x=0;x<N;x++)if(a[C-N+x]==='grass')put(x,24,'beach')
+ for(const [k,points] of Object.entries({
+  hill:[[0,0],[11,0],[20,0]],forest:[[1,13],[21,20]],rice:[[1,6],[1,8],[1,19],[1,21]],
+  garden:[[1,2],[12,7],[20,8],[18,15],[13,20]],orchard:[[21,3],[10,16]],marsh:[[3,16]],
+  tower:[[10,3],[13,3],[15,8],[19,6],[21,12],[18,20]],hospital:[[18,12]],school:[[10,7],[15,15]],
+  shop:[[7,4],[10,10],[18,10],[7,12],[15,19],[22,17]],market:[[11,12],[18,3]],field:[[23,6],[14,12]],
+  bus:[[13,6],[19,17],[2,12]],play:[[10,19]],basin:[[10,21]],pond:[[4,12],[8,23]],
+  house:[[4,4],[1,4],[7,2],[8,3],[10,1],[12,4],[16,3],[16,4],[24,4],[7,6],[8,7],[7,9],[8,10],[11,6],[12,9],[13,10],[14,9],[19,9],[24,10],[0,12],[5,14],[8,14],[7,16],[10,13],[16,13],[18,14],[20,14],[23,14],[16,17],[13,17],[8,19],[7,21],[13,22],[15,23],[16,22],[20,22],[23,19]],
+  tree:[[4,1],[5,3],[0,4],[7,0],[8,2],[10,2],[15,0],[16,2],[18,1],[19,2],[24,1],[3,10],[5,7],[8,8],[10,6],[11,9],[15,6],[19,8],[22,7],[0,14],[4,14],[5,16],[7,13],[8,17],[10,15],[14,16],[16,12],[21,14],[23,16],[5,21],[7,19],[8,22],[12,19],[14,23],[16,20],[19,23],[22,19],[24,21]],
+  drain:[[7,3],[16,10],[10,12],[18,17],[14,19]]
+ }))for(const [x,y] of points)put(x,y,k)
+
+ if(mode==='tour')for(let y=12;y<=14;y++)for(let x=10;x<=15;x++)stamp(a,y*N+x,'concrete')
+ return a
+}
+const clearDrains=map=>map.map(k=>k==='drain'?'clear':k)
+function start(map,event=1,useRegression=true){
+ map=map.map((_,i)=>keyAt(map,i))
+ const [name,rain,upstream]=storms[event]
+ const level=map.map((k,i)=>items[k][3]+(N-1-Math.floor(i/N))*2)
+ const water=new Float64Array(C),next=new Float64Array(C)
+ const near=map.map((_,i)=>[i%N?i-1:-1,i%N<N-1?i+1:-1,i-N,i+N].filter(j=>j>=0&&j<C))
+ const soakRate=map.map(k=>items[k][2]/240)
+ const soil=map.map(k=>useRegression&&soilKinds.has(k))
+ const exposure=new Float64Array(C)
+ const soilCells=soil.filter(Boolean).length
+ const initialCapacity=soakRate.reduce((sum,r,i)=>sum+(soil[i]?r*240*soilFactor(0):0),0)/(soilCells||1)
+ const outlet=map.map((k,i)=>k==='clear'?560/240:near[i].length<4&&(!upstream||i!==source)&&['river','bridge'].includes(k)?2300/240:0)
+ const flow=new Int16Array(C)
+ const s={water,flow,soilCells,initialCapacity,capacity:initialCapacity,capacityLog:[initialCapacity],level,event,name,rain,upstream,t:0,input:0,absorbed:0,exit:0,peak:0,wet:0,stored:0}
+ // One simulated minute. Four conservative substeps, simultaneous fluxes.
+ s.step=()=>{
+  if(s.t>=60)return
+  s.t++
+  for(let b=0;b<4;b++){
+   s.input+=(rain*C+upstream)/240
+   for(let i=0;i<C;i++){
+    let v=water[i]+(rain+(i===source?upstream:0))/240
+    // Full capacity use advances wet exposure by 15 seconds. Light rain
+    // advances it only in proportion to the water that could enter the soil.
+    const limit=soil[i]?soakRate[i]*soilFactor(exposure[i]):soakRate[i]
+    const soak=Math.min(v,limit)
+    if(soil[i]&&limit>0)exposure[i]+=.25*soak/limit
+    s.absorbed+=soak
+    v-=soak
+    // Boundary channels connect to the sea. Other edges are closed.
+    const d=Math.min(v,outlet[i])
+    s.exit+=d
+    water[i]=v-d
+   }
+   next.set(water)
+   for(let i=0;i<C;i++){
+    const surface=level[i]+water[i]
+    let biggest=0;flow[i]=0
+    for(const j of near[i]){
+     const flux=Math.min(water[i]/4,Math.max(0,surface-level[j]-water[j])*.18)
+     if(flux>biggest){biggest=flux;flow[i]=j-i}
+     next[i]-=flux;next[j]+=flux
+    }
+   }
+   water.set(next)
+  }
+  if(soilCells){
+   let total=0
+   for(let i=0;i<C;i++)if(soil[i])total+=soakRate[i]*240*soilFactor(exposure[i])
+   s.capacity=total/soilCells
+   s.capacityLog.push(s.capacity)
+  }
+  s.stored=water.reduce((a,b)=>a+b,0)
+  s.wet=water.filter((w,i)=>w>=20&&!channels.includes(map[i])).length
+  s.peak=Math.max(s.peak,s.wet)
+ }
+ return s
+}
+
+const vertex=`#version 300 es
+layout(location=0) in vec3 vertex;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 center;
+layout(location=3) in vec3 size;
+layout(location=4) in vec3 pigment;
+layout(location=5) in float turn;
+vec2 orient(vec2 a){
+ if(turn==1.)return vec2(-a.y,a.x);
+ if(turn==2.)return -a;
+ if(turn==3.)return vec2(a.y,-a.x);
+ return a;
+}
+uniform vec4 axes;
+uniform vec3 viewport; uniform vec2 bounds;
+out vec3 color;
+void main(){
+ vec3 offset=vertex*size;
+ vec3 pos=center+vec3(orient(offset.xy),offset.z);
+ float u=dot(pos.xy,vec2(axes.x,-axes.y));
+ float v=dot(pos.xy,axes.yx);
+ float height=pos.z*axes.w-v*axes.z;
+ float depth=v*axes.w+pos.z*axes.z;
+ gl_Position=vec4((u*viewport.z+viewport.x)/bounds.x,(height*viewport.z-viewport.y)/bounds.y,-depth/25.,1.);
+ vec3 n=normalize(normal/size);n.xy=orient(n.xy);
+ color=pigment*(.73+.34*max(0.,dot(n,normalize(vec3(-.65,-.15,.95))))+.08*n.z);
+}`
+const frag=`#version 300 es
+precision highp float;
+in vec3 color;
+out vec4 outputColor;
+void main(){outputColor=vec4(color,1.);}`
+function geometry(kind){
+ const data=[]
+ function tri(a,b,c){
+  const [i,j,k]=b.map((n,h)=>n-a[h]),[x,y,z]=c.map((n,h)=>n-a[h])
+  const normal=[j*z-k*y,k*x-i*z,i*y-j*x]
+  for(const v of [a,b,c])data.push(...v,...normal)
+ }
+ function quad(a,b,c,d){tri(a,b,c);tri(a,c,d)}
+ const low=[[-.5,-.5,0],[.5,-.5,0],[.5,.5,0],[-.5,.5,0]]
+ const high=low.map(([x,y])=>[x,y,1])
+ if(kind===2){
+  const ring=(z,r,a)=>Array.from({length:7},(_,i)=>[r*Math.cos(a+2*i*Math.PI/7),r*Math.sin(a+2*i*Math.PI/7),z])
+  const mid=ring(.4,.5,0),up=ring(.77,.36,.37)
+  for(let i=0;i<7;i++){
+   const j=(i+1)%7
+   tri([0,0,0],mid[j],mid[i]);quad(mid[i],mid[j],up[j],up[i]);tri(up[i],up[j],[0,0,1])
+  }
+ }else{
+  quad(...low.slice().reverse())
+  if(kind===1){
+   const r=[-.31,0,1],s=[.31,0,1]
+   quad(low[0],low[1],s,r);quad(low[2],low[3],r,s)
+   tri(low[1],low[2],s);tri(low[3],low[0],r)
+  }else{
+   quad(...high)
+   for(let i=0;i<4;i++){const j=(i+1)%4;quad(low[i],low[j],high[j],high[i])}
+  }
+ }
+ return new Float32Array(data)
+}
+function createRenderer(){
+ const canvas=document.createElement('canvas')
+ const gl=canvas.getContext('webgl2',{antialias:true,alpha:true})
+ if(!gl)return null
+ const ratio=Math.min(2,Math.max(1.5,devicePixelRatio))
+ canvas.width=640*ratio;canvas.height=450*ratio
+ gl.viewport(0,0,canvas.width,canvas.height)
+ const program=gl.createProgram()
+ for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,frag]]){
+  const sh=gl.createShader(type)
+  gl.shaderSource(sh,src);gl.compileShader(sh)
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+  gl.attachShader(program,sh)
+ }
+ gl.linkProgram(program)
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)
+ const axes=gl.getUniformLocation(program,'axes'),view=gl.getUniformLocation(program,'viewport')
+ const batches=[0,1,2].map(kind=>{
+  const vao=gl.createVertexArray()
+  gl.bindVertexArray(vao)
+  const geom=geometry(kind)
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,geom,gl.STATIC_DRAW)
+  function attr(i,stride,offset,divisor){
+   gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,stride,offset);gl.vertexAttribDivisor(i,divisor)
+  }
+  attr(0,24,0,0);attr(1,24,12,0)
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf)
+  for(let k=0;k<3;k++)attr(k+2,40,12*k,1)
+  gl.enableVertexAttribArray(5);gl.vertexAttribPointer(5,1,gl.FLOAT,false,40,36);gl.vertexAttribDivisor(5,1)
+  return data=>{
+   gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buf)
+   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW)
+   gl.drawArraysInstanced(gl.TRIANGLES,0,geom.length/6,data.length/10)
+  }
+ })
+ return (ctx,scene,camera)=>{
+  if(gl.isContextLost())throw Error('Konteks grafis terputus')
+  const {angle,tilt,x,y,zoom}=camera
+  gl.uniform4f(axes,Math.cos(angle),Math.sin(angle),Math.sin(tilt),Math.cos(tilt))
+  const {width:w,height:h}=ctx.canvas; if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)} gl.uniform2f(gl.getUniformLocation(program,"bounds"),w/2,h/2); gl.uniform3f(view,x-w/2,y-h/2,zoom)
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  batches.forEach((draw,i)=>draw(scene[i]))
+  ctx.drawImage(canvas,0,0)
+ }
+}
+
+
+
+
+
+
+let gl
+try{gl=createRenderer()}catch{}
+const colors={grass:0x99d85b,house:0x94cb55,school:0xf4ce88,shop:0xf9d28b,tower:0xd2d8d3,road:0x617890,concrete:0xc7d1d5,field:0x60bf72,tree:0x8ece52,garden:0x74c86b,rice:0x9fcc4c,hill:0x84c552,beach:0xffdc91,pond:0x13bdd7,river:0x13aae3,bridge:0x13aae3,drain:0x42677b,wall:0x8d9ca5,hospital:0xc0ded5,market:0xffcf88,bus:0x98aeb9,forest:0x5dbd53,orchard:0xbfdc64,play:0xffd674,basin:0x077ac1,marsh:0x4dbda4,well:0x93cc8a,clear:0x167994}
+const glyph='🌱 🏠 🏫 🏪 🏢 🛣️ ◻️ ⚽ 🏖️ 🌳 🌷 🌾 ⛰️ 💧 🌊 🌉 🗑️ 🧱 🏥 🛍️ 🚏 🌲 🍊 🛝 🌀 🌿 ⛲ ▤'.split(' ')
+const shade=(c,t)=>(((c>>16)+t)<<16)+((((c>>8)&255)+t)<<8)+(c&255)+t
+const asCSS=c=>'#'+c.toString(16).padStart(6,'0')
+function model(scene,token,X,Y,z,i,grid,icon=false){
+ const k=plain(token),turn=quarter(token),cos=[1,0,-1,0][turn],sin=[0,1,0,-1][turn]
+ const [W,D]=size(k),H=k==='tower'?1.55:k==='hill'?1.95:k==='school'?1.17:1
+ const box=(u,v,h,w,d,t,c,j=0)=>scene[j].push(X+cos*u*W-sin*v*D,Y+sin*u*W+cos*v*D,z+h*H,w*W,d*D,t*H,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,turn)
+ const tile=(x,y,a,w,d,c)=>box(x,y,a,w,d,.013,c)
+ const leaf=(x,y,h,w,t,c)=>box(x,y,h,w,w,t,c,2)
+ const trim=0xfff6d7,wood=0x9c5838,blue=0x234764
+ let col=colors[k]
+ if(k==='grass')col=shade(col,i%2?-5:2)
+ box(0,0,-.085,grid?.966:1,grid?.966:1,.085,col)
+ function tree(x,y,s){
+  if(W>1||D>1){
+   box(x,y,.01,.11*s/W,.11*s/D,.55*s/H,wood)
+   box(x,y,.32*s/H,.64*s/W,.64*s/D,.68*s/H,0x168d59,2)
+   box(x-.02,y,.54*s/H,.57*s/W,.57*s/D,.67*s/H,[0x68bc35,0x30b35b,0x94d141][Math.abs(Math.round(x*100))%3],2)
+   return
+  }
+  const top=[0x68bc35,0x12aa70,0x94d141][i%3]
+  tile(x+.06,y+.03,.005,.48*s,.42*s,0x61a64c)
+  box(x,y,0,.102*s,.102*s,.64*s,wood)
+  leaf(x,y,.31*s,.68*s,.74*s,0x168d59)
+  leaf(x-.05*s,y-.06*s,.53*s,.59*s,.69*s,top)
+  leaf(x+.19*s,y,.49*s,.32*s,.43*s,0x3db95f)
+ }
+ if(k==='tree'){tree(-.08,0,1.03+(i%4)*.07);tree(.25,.21,.53)}
+ if(k==='grass'){
+  for(let n=0;n<3;n++)tile((i*37%55)/100-.31+.067*n,(i*13%57)/100-.26+.023*(n%2),.003,.042,.067,n===1?0xc4ea64:0x76bd45)
+ }
+ if(k==='hill'){
+  box(0,0,0,.97,.97,.31,0x70b546)
+  box(0,0,.31,.76,.76,.15,0xade05b)
+  box(.1,-.09,.46,.46,.42,.09,0xbadd58)
+  tree(-.41,.31,1.1);tree(-.28,.39,.86);tree(.4,-.32,1.02)
+ }
+ if(k==='garden'){
+  tile(0,0,.01,.16,1,0xffe2a0);tile(0,0,.011,1,.16,0xffe2a0)
+  tree(-.31,-.24,1.01);tree(-.16,-.3,.72)
+  for(let n=0;n<10;n++)leaf((n%5)*.15-.32,.18+.15*(n%2),.02,.09,.22,[0xff703f,0xffdd36,0xff6ea1][n%3])
+  box(.27,-.21,.04,.3,.13,.09,wood)
+ }
+ if(k==='rice'){
+  tile(0,0,.01,.95,.92,0x6abda3)
+  for(let y of [-.24,.24])for(let n=-5;n<=5;n++)box(n*.085,y,.03,.06,.38,.1,n%2?0x6da647:0xe4dc4a)
+  tile(0,0,.04,.98,.06,0xe1bd70)
+ }
+ if(k==='forest'||k==='orchard'){
+  for(let n=-1;n<=1;n++)for(let j of (k==='forest'?[-1,0,1]:[-.75,.75])){
+   const x=n*.31+j*.028,y=j*.31
+   tree(x,y,k==='forest'?1.08+(n+j+2)*.11:.91)
+   if(k==='orchard')for(let sign of [-1,1])box(x+sign*.056,y+.089,.69,.054,.081,.16,0xff9026,2)
+  }
+ }
+ if(k==='play'){
+  for(const x of [-.31,.31])for(const y of [-.16,.16])box(x,y,0,.042,.04,1,0x2377bf)
+  box(0,0,1,.76,.39,.09,0xff6243)
+  for(const x of [-.15,.15]){
+   for(const j of [-1,1])box(x+j*.074,0,.28,.014,.016,.74,blue)
+   box(x,0,.22,.2,.1,.07,0xf9b313)
+  }
+ }
+ if(k==='well'){
+  tile(0,0,.01,.7,.7,0x168bc2)
+  for(let n of [-1,1]){
+   box(n*.32,0,.01,.1,.74,.19,trim);box(0,n*.32,.01,.61,.1,.19,trim)
+  }
+  for(let n=-1;n<=1;n++)box(0,n*.16,.19,.7,.045,.045,blue)
+ }
+ if(k==='basin'||k==='marsh'){
+  for(let j=0;j<14;j++)tile((j*11%17-8)*.05,(j*7%19-9)*.047,.012,.14,.021,0x89e7ef)
+  if(k==='marsh')for(let j=0;j<18;j++)box(((j*9)%19-9)*.046,j%2?.31:-.32,.034,.042,.04,.17+(j%4)*.08,j%3?0x73a841:0xffda58)
+  else for(let j=-2;j<=2;j++)box(j*.17,.42,.02,.15,.105,.23,0xa7b9b7)
+ }
+ if(k==='hospital'){
+  box(0,0,0,.86,.65,1.23,0xfff9e4);box(0,0,1.23,.89,.69,.08,0x40b5bc)
+  for(let sign of [-1,1]){
+   for(let x of [-.31,-.17,.17,.31])for(let h of [.26,.78])box(x,.33*sign,h,.094,.02,.28,0x337a9d)
+   box(0,sign*.34,0,.16,.06,.52,blue)
+   box(0,sign*.34,.68,.055,.05,.46,0xee4441);box(0,sign*.34,.84,.15,.05,.14,0xee4441)
+  }
+  box(0,0,1.32,.14,.47,.035,trim);box(0,0,1.32,.32,.2,.035,trim)
+ }
+ if(k==='market'){
+  for(let j=-1;j<=1;j++)for(let sign of [-1,1]){
+   const x=j*.31,y=sign*.24
+   box(x,y,.02,.26,.29,.32,wood)
+   for(let n of [-1,1])box(x+n*.11,y,.32,.021,.026,.42,wood)
+   for(let n=-2;n<=2;n++)box(x+n*.059,y,.73,.059,.38,.1,n%2?trim:[0xfd7140,0x089da0,0xffab00][j+1])
+  }
+ }
+ if(k==='bus'){
+  for(let n of [-1,1])box(n*.36,-.23,.005,.04,.07,.89,blue)
+  box(0,-.06,.88,.86,.68,.078,0x1f8ee0)
+  box(0,-.18,.23,.74,.24,.095,0xff9d15)
+  box(.41,.32,0,.028,.05,.78,blue);box(.41,.32,.76,.12,.065,.23,0xffdb29)
+ }
+ if(k==='beach')for(let n=-1;n<=1;n++)tile(n*.22,n%2*.23,.01,.1,.07,0xfff4ce)
+ if(k==='road'){
+  const vert=icon||!(i%N<N-1&&['road','bridge'].includes(plain(model.map[i+1]))||i%N>0&&['road','bridge'].includes(plain(model.map[i-1])))
+  for(let n of [-1,1]){
+   tile(vert?n*.44:0,vert?0:n*.44,.012,vert?.12:1,vert?1:.12,0xcecec6)
+   tile(vert?0:n*.24,vert?n*.24:0,.015,vert?.045:.25,vert?.25:.045,0xffecab)
+  }
+  if(!grid&&!vert&&i%9===4){
+   box(0,.13,.04,.39,.25,.13,0xffb226)
+   box(0,.13,.17,.23,.22,.105,0xffe9bf)
+   for(let x of [-.13,.13])box(x,.13,.02,.072,.27,.08,blue)
+  }
+ }
+ if(k==='field'){
+  for(let n of [-1,0,1])tile(0,n*.38,.01,.76,.017,trim)
+  for(let n of [-1,1]){tile(n*.38,0,.01,.026,.77,trim);box(0,n*.4,.02,.29,.036,.23,trim)}
+  leaf(.13,.03,.04,.105,.1,0xffffff)
+ }
+ if(k==='concrete')for(let a of [-1,1])for(let b of [-1,1])tile(a*.24,b*.24,.005,.45,.45,0xdfe3df)
+ if(k==='wall')for(let n=0;n<3;n++)for(let a of [-1,1])for(let b of [-1,1])box(a*.245,b*.245,.22*n,.47,.47,.215,n%2?0xa9b7bd:0xb9c8c7)
+ if(k==='river'||k==='pond'||k==='bridge'){
+  for(let n=0;n<4;n++)tile(((i+n*3)%7-3)*.094,n*.21-.36,.005,.2,.037,0x8bfcff)
+  if(k==='pond'){leaf(.22,.14,.021,.31,.04,0x3eaf62);leaf(.19,.15,.058,.13,.11,0xffafdd)}
+  if(k==='bridge'){
+   for(let a of [-1,1]){
+    box(a*.39,0,.02,.1,.64,.2,wood)
+    box(0,a*.33,.36,1,.05,.055,0xff7436)
+    for(let n of [-.43,0,.43])box(n,a*.33,.14,.045,.045,.23,0xffb64a)
+   }
+   for(let n=-3;n<=3;n++) box(n*.145,0,.14,.135,.67,.05,0xffbe68)
+  }
+ }
+ if(k==='drain'||k==='clear'){
+  tile(0,0,.01,.78,.78,0x12bce0)
+  for(let n=-2;n<=2;n++)box(n*.16,0,.028,.072,.84,.055,0xd7e3e6)
+  if(k==='drain'){
+   box(-.18,-.14,.095,.34,.29,.25,0xf56827)
+   box(.16,.14,.09,.27,.41,.24,0xffdb31)
+   box(.23,-.24,.09,.19,.27,.28,0x8753b6)
+   box(-.18,.22,.09,.24,.18,.21,0xeef5ec)
+   box(-.18,.32,.13,.12,.09,.13,0xdf353b)
+  }
+ }
+ if(['house','school','shop','tower'].includes(k)){
+  const tall=k==='tower',school=k==='school',shop=k==='shop'
+  const h=tall?1.73:school?.86:shop?.57:.56
+  const roof=school?0xe54136:shop?0x009d98:[0xff6432,0xf34335,0x367dc7,0xf39b28][i%4]
+  tile(.02,.015,.005,.93,.88,0x738d5b)
+  box(0,0,.015,.83,.77,.081,0xdec29e)
+  box(0,0,.09,.74,.65,h,tall?0xcdecfa:school?0xffdc67:shop?0xffbd77:0xffeed0)
+  for(let n of [-1,1]){
+   box(0,.33*n,.1,.14,.035,.34,wood)
+   for(let j=0;j<(tall?5:school?2:1);j++)for(let p of [-1,1]){
+    box(.218*p,.33*n,.235+j*.312,.15,.024,.17,blue)
+    tile(.218*p,.345*n,.215+j*.312,.184,.053,trim)
+    box(.375*n,p*.15,.235+j*.312,.024,.15,.17,0x347493)
+   }
+  }
+  box(0,0,h+.085,.88,.8,.056,tall?blue:roof)
+  if(!tall&&!shop){
+   box(0,0,h+.14,.91,.85,.347,roof,1)
+   box(0,0,h+.467,.59,.056,.054,0x973d31)
+   if(!school)box(-.23,-.14,h+.2,.11,.11,.29,wood)
+  }else if(shop){
+   for(let m=-3;m<=3;m++)box(m*.11,.36,.461,.111,.21,.087,m%2?0xff5548:trim)
+   box(0,0,h+.15,.44,.09,.19,trim)
+  }else box(-.11,0,h+.15,.41,.37,.13,0x32acb9)
+  if(school){
+   box(.42,.39,.05,.028,.028,1.56,trim)
+   for(let j=0;j<2;j++)box(.235,.39,1.35+j*.12,.36,.025,.12,j?0xf04136:0xffffff)
+  }
+ }
+}
+const plane=(cam,x,y,z)=>[cam.x+cam.zoom*(x*Math.cos(cam.angle)-y*Math.sin(cam.angle)),cam.y+cam.zoom*((x*Math.sin(cam.angle)+y*Math.cos(cam.angle))*Math.sin(cam.tilt)-z*Math.cos(cam.tilt))]
+function project(cam,i,z=0){return plane(cam,...xy(i),z)}
+function pick(canvas,cam,x,y){
+ const r=canvas.getBoundingClientRect(),a=((x-r.left)*canvas.width/r.width-cam.x)/cam.zoom,b=((y-r.top)*canvas.height/r.height-cam.y)/cam.zoom/Math.sin(cam.tilt)
+ const c=Math.cos(cam.angle),s=Math.sin(cam.angle),X=Math.round(a*c+b*s)+MID,Y=Math.round(-a*s+b*c)+MID
+ return X>=0&&X<N&&Y>=0&&Y<N?Y*N+X:-1
+}
+function flat(ctx,k,x,y,U,wet=false,mark=false){
+ ctx.fillStyle=wet?'#2e9ce0':asCSS(colors[k])
+ ctx.fillRect(x-U*.49,y-U*.49,U*.98,U*.98)
+ ctx.font=U*.56+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+ if(k!=='grass')ctx.fillText(glyph[Object.keys(items).indexOf(k)],x,y)
+ if(mark){ctx.strokeStyle='#ffd431';ctx.lineWidth=3;ctx.strokeRect(x-U*.47,y-U*.47,U*.94,U*.94)}
+}
+const tileImages={}
+function thumb(k){
+ if(tileImages[k])return tileImages[k]
+ const c=document.createElement('canvas'),ctx=c.getContext('2d')
+ c.width=c.height=112
+ const parts=[[],[],[]]
+ model(parts,k,0,0,0,0,false,true)
+ const [w,d]=size(k),base=plain(k),height=base==='tower'?3.15:base==='school'?1.9:base==='forest'?1.8:1.2
+ const zoom=Math.min(74,105/(w*.84+d*.55),102/((w*.55+d*.84)*.6+height*.81))
+ if(gl)gl(ctx,parts,{angle:.58,tilt:.64,zoom,x:56,y:56+height*.36*zoom})
+ else{
+  ctx.translate(56,56);ctx.rotate(quarter(k)*Math.PI/2)
+  flat(ctx,base,0,0,100)
+ }
+ return tileImages[k]=c.toDataURL()
+}
+const supports3D=()=>!!gl
+function draw(canvas,cam,map,focus,storm,home,time,animate,preview){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,U=cam.zoom
+ ctx.clearRect(0,0,w,h)
+ const a=[[],[],[]],add=(x,y,z,dx,dy,dz,c,type=0)=>a[type].push(x,y,z,dx,dy,dz,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,0)
+ model.map=map
+ const f=!gl||cam.flat
+ if(f){cam.angle=cam.turn*Math.PI/2;cam.tilt=Math.PI/2}
+ canvas.dataset.mode=f?'plan':'3d'
+ if(!f){
+  add(0,0,-.85,N,N,.2,0x518b8e)
+  add(0,0,-.67,N,N,.42,0xc88250)
+  add(0,0,-.37,N,N,.26,0xffcf89)
+  add(0,0,-.15,N,N,.115,0x679c47)
+  for(let n=0;n<165;n++){
+   let edge=n%2?1:-1,t=n%3===1,q=(n*4.71)%(N+1)-(N+1)/2,r=edge*(N/2+.27+(n%7)*.17)
+   add(t?r:q,t?q:r,-.84,t?.06:.46,t?.4:.06,.025,0xc4f7ff)
+  }
+ }
+ for(let i=0;i<C;i++){
+  const [x,y]=xy(i),d=storm?.water[i]||0,k=keyAt(map,i)
+  if(f){
+   const [u,v]=project(cam,i)
+   ctx.fillStyle=d>=20&&!channels.includes(k)?'#2e9ce0':asCSS(colors[k])
+   ctx.fillRect(u-U*.48,v-U*.48,U*.96,U*.96)
+   continue
+  }
+  if(i===rootAt(map,i)){
+   const [sx,sy]=size(map[i])
+   model(a,map[i],x+(sx-1)/2,y+(sy-1)/2,0,i,!home&&!storm)
+  }
+  const excess=d+Math.min(0,items[k][3])
+  if(excess>1||d>=20&&(k==='drain'||k==='clear')){
+   const height=.033+Math.min(.65,Math.max(excess,1)*.005)
+   const scale=Math.min(1,.29+Math.max(excess,1)*.041)
+   const base=k==='hill'?1.07:k==='wall'?.66:0
+   add(x,y,base+.006,scale,scale,height,d>=20?0x138adf:0x5acdf1)
+   const dir=storm.flow[i]
+   const phase=animate?(time*1.2+i*.319)%1-.5:0
+   const dx=dir===1?1:dir===-1?-1:0,dy=dir===N?1:dir===-N?-1:0
+   add(x+dx*phase*.65*scale,y+dy*phase*.65*scale,base+height+.008,dy?.042:scale*.21,dy?scale*.21:.042,.013,0xc5faff)
+  }else if(storm&&channels.includes(k)){
+   add(x-.18,y+(animate?(time+i*.613)%1-.5:0)*.75,.027,.18,.056,.018,0xb2ffff)
+  }
+ }
+ if(!f){
+  if(home){
+   for(const [x,y] of [[8,14],[-14,3]]){
+    add(x,y,-.83,.94,.4,.2,0xe35833)
+    add(x,y,-.64,.045,.045,1.02,0x6b4b36)
+    for(let j=0;j<7;j++)add(x+.195-j*.026,y,-.53+j*.115,.39-j*.052,.05,.115,0xfff6df)
+    add(x-.15,y,.27,.29,.05,.14,0xffbe28)
+   }
+  }
+  if(animate&&storm?.rain){
+   const frac=x=>x-Math.floor(x)
+   for(let n=0;n<storm.rain*12;n++){
+    const x=frac(Math.sin(n*34.9)*1327)*N-N/2,y=frac(Math.cos(n*7.3)*1938)*N-N/2
+    add(x,y,frac(n*.618-time*1.51)*4,.044,.044,.39,0xc4eeff)
+   }
+  }
+  try{gl(ctx,a,cam)}catch{gl=null;return draw(canvas,cam,map,focus,storm,home,time,animate,preview)}
+ }
+ if(f){
+  ctx.textAlign='center';ctx.textBaseline='middle'
+  for(let i=0;i<C;i++)if(rootAt(map,i)===i&&map[i]!=='grass'){
+   const [sx,sy]=size(map[i]),[x,y]=xy(i),[u,v]=plane(cam,x+(sx-1)/2,y+(sy-1)/2,0)
+   ctx.font=(U*.68*Math.min(sx,sy))+'px sans-serif'
+   ctx.save()
+   ctx.translate(u,v)
+   const angle=(quarter(map[i])+cam.turn)*Math.PI/2
+   if(canTurn(map[i]))ctx.rotate(angle)
+   ctx.fillText(glyph[Object.keys(items).indexOf(plain(map[i]))],0,0)
+   ctx.restore()
+  }
+ }
+ if(preview||storm?.upstream){
+  const {index:first,key,ok}=preview||{index:source,key:'river',ok:true}
+  for(const index of (preview?.all?map.flatMap((k,i)=>k==='drain'?[i]:[]):[first])){
+  const [x,y]=xy(index),[sx,sy]=size(key)
+  ctx.save()
+  ctx.beginPath()
+  for(const [u,v] of [[0,0],[sx,0],[sx,sy],[0,sy]])ctx.lineTo(...plane(cam,x+u-.5,y+v-.5,0))
+  ctx.closePath()
+  ctx.fillStyle=preview?.selected?'#ffdf401a':ok?'#ffdf405e':'#ff373771';ctx.fill()
+  ctx.strokeStyle=ok?'#955900':'#81142f';ctx.lineWidth=5;ctx.stroke()
+  ctx.strokeStyle=ok?'#ffe038':'#ff6554';ctx.lineWidth=3;ctx.stroke()
+  if(ok&&canTurn(key)){
+   const [ax,ay]=[[0,1],[-1,0],[0,-1],[1,0]][quarter(key)]
+   const px=x+(sx-1)/2+ax*sx*.5,py=y+(sy-1)/2+ay*sy*.5
+   ctx.beginPath()
+   for(const [dx,dy] of [[-.2,0],[0,.24],[.2,0]])ctx.lineTo(...plane(cam,px+ay*dx+ax*dy,py-ax*dx+ay*dy,0))
+   ctx.closePath();ctx.strokeStyle='#124775';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.fill()
+  }
+  ctx.restore()
+  }
+ }
+ if(f&&animate){
+  ctx.beginPath();ctx.strokeStyle='#e5fcff';ctx.lineWidth=1.5
+  for(let n=0;n<storm.rain*2;n++){
+   const x=(n*57.94)%w,y=(n*147+time*412)%h
+   ctx.moveTo(x,y);ctx.lineTo(x-3,y+12)
+  }
+  ctx.stroke()
+ }
+ if(storm?.upstream){
+  const [x,y]=project(cam,source,1.03)
+  ctx.fillStyle='#004b83';ctx.font='bold '+Math.max(13,U*.31)+'px sans-serif';ctx.textAlign='center';ctx.fillText('Hulu ↓',x,y)
+ }
+}
+
+// Ruru is an original guide drawn with vector shapes. No external assets.
+function owl(){
+ return `<svg class="ruru" viewBox="0 0 112 116" aria-hidden="true">
+ <ellipse cx="56" cy="108" rx="44" ry="6" fill="#62492c" opacity=".19"/>
+ <g stroke="#482d32" stroke-width="3" stroke-linejoin="round">
+ <path fill="#a85e3c" d="M29 48Q12 56 13 100Q27 98 31 89Q53 116 86 93L100 99Q101 61 84 49Z"/>
+ <ellipse fill="#ffdea1" cx="56" cy="79" rx="31" ry="27"/>
+ <path fill="#ef9133" d="M30 107q2-13 10-7 8-6 11 7Zm31 0q2-13 11-7 8-6 11 7Z"/>
+ <path fill="#dc8e51" d="M12 9 34 19Q57 9 79 19L100 9 94 34Q111 67 82 77Q56 89 27 77Q1 67 18 34Z"/>
+ <path fill="#805034" stroke="none" d="M19 18 32 24 22 32M93 18 80 24 90 32M39 21 56 37 73 21Q58 16 39 21"/>
+ <path fill="#fff3cd" stroke="none" d="M56 40C20 7 0 61 34 72Q56 83 78 72C112 61 92 7 56 40"/>
+ <path fill="#12988e" d="M27 72Q56 85 85 72L83 82 92 95 77 92 71 84Q47 91 28 81Z"/>
+ <path fill="#ffce58" d="M50 81 56 76 62 81 56 89Z"/>
+ <path d="M30 86 38 91M82 85 76 90M48 93l4 3m8-3 4 3" fill="none" stroke="#c37b48" stroke-linecap="round"/>
+ <g class="blink">
+ <g fill="#ffbe44"><circle cx="35" cy="48" r="15"/><circle cx="77" cy="48" r="15"/></g>
+ <g fill="#34283a" stroke="none"><circle cx="36" cy="48" r="11"/><circle cx="76" cy="48" r="11"/></g>
+ <g fill="white" stroke="none"><circle cx="32" cy="44" r="4"/><circle cx="72" cy="44" r="4"/><circle cx="40" cy="52" r="2"/><circle cx="80" cy="52" r="2"/></g>
+ </g>
+ <path d="M25 65h8m46 0h8" stroke="#ee916c" stroke-linecap="round" stroke-width="4"/>
+ <path class="beak" fill="#ffb82f" d="M49 56Q56 49 63 56L56 65Z"/>
+ <path fill="#59bd65" d="M65 17Q60 4 78 4Q80 16 65 17ZM65 17Q44 15 48 3Q62 3 65 17Z"/>
+ </g></svg>`
+}
+function dialogue(line){
+ return '<div class="talk">'+owl()+'<div class="bubble"><b>Ruru</b><span class="speech">'+line+'</span><span class="caret" aria-hidden="true">▼</span></div></div>'
+}
+function speak(container){
+ const block=container.querySelector('.talk')
+ if(!block||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ const speech=block.querySelector('.speech'),line=speech.textContent
+ const text=document.createElement('span')
+ text.className='typed';text.setAttribute('aria-hidden','true')
+ speech.after(text);speech.classList.add('ghostText')
+ block.classList.add('speaking')
+ const start=performance.now()
+ function finish(){
+  block.classList.remove('speaking')
+  speech.classList.remove('ghostText');text.remove()
+ }
+ block.onclick=finish
+ function frame(now){
+  if(!text.isConnected)return
+  const n=Math.ceil((now-start)/18)
+  if(n>=line.length)return finish()
+  text.textContent=line.slice(0,n)
+  requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+
+const learner={"mean":3.277053801171858,"trees":[[1,0,[0,1,[14,335.7093857106555,[5,10.573907099864838,-0.3932464561406231,-0.056120775096581844],[10,283.64517745321194,2.3018732238418145,0.8413875690295073]],[14,237.55889114559355,[7,0,3.9761816955617495,5.502855243297411],8.704687383280652]],[0,1,[12,1,[8,3,-0.3850986594561529,-0.22493541013418425],[5,36.64264106906414,-0.10020554878406847,-0.28053454040514536]],[14,135.80704483825144,[1,1,0.3786068143868269,-0.24124389111005823],[2,12,1.3743381007232134,0.17133211230521517]]]],[1,0,[0,1,[12,6,[0,0,-0.3581934059213338,0.4693944734891989],[10,283.64517745321194,2.056153785755521,0.8817471862276238]],[14,237.55889114559355,[7,0,3.499039892094339,4.842512614101721],7.660124897286972]],[0,1,[14,193.24891932852867,[8,3,-0.3388410578059408,-0.197943160918082],[5,37.880412963098095,-0.09181142492317547,-0.24703997663303293]],[14,135.80704483825144,[1,1,0.33317399666040737,-0.21229462417685122],[7,2,0.8832673305741228,1.9327582876840868]]]],[1,0,[0,1,[14,335.7093857106555,[8,0,-0.03583080527642144,-0.32041156486116745],[10,283.64517745321194,1.7925107767952746,0.6511055069081887]],[14,237.55889114559355,[7,0,3.079155105043019,4.261411100409515],6.740909909612534]],[0,1,[14,193.24891932852867,[8,3,-0.29818013086922923,-0.1741899816079122],[5,36.786637401029054,-0.07459819914355359,-0.21717364609885162]],[14,157.89677066936932,[1,1,0.3191758366739458,-0.16442836482683654],[11,450,0.7049675565538793,1.4096782304250435]]]],[1,0,[0,1,[12,6,[0,0,-0.2870057167724845,0.3624441306404714],[10,283.64517745321194,1.5943140382494256,0.6978048630513265]],[14,237.55889114559355,[7,0,2.709656492437856,3.7500417683603735],5.932000720459031]],[8,7,[14,96.32141276708309,[6,3,-0.28970764100733043,-0.23384326882480952],[0,1,-0.18613909458669872,0.8174786764391823]],[14,157.89677066936932,[1,1,0.4452354084540116,-0.09333598418384031],[11,488,0.7793138331249554,1.6045233964860441]]]],[1,0,[0,1,[12,6,[0,0,-0.25256503075978615,0.3189508349636148],[10,283.64517745321194,1.4029963536594947,0.6140682794851672]],[14,237.55889114559355,[7,0,2.3844977133453145,3.3000367561571284],5.220160634003946]],[14,65.89748914574632,[8,9,[6,3,-0.2539926997147116,-0.20398544411290448],[5,19.738102164701566,-0.14880825957291186,0.31936546668360544]],[0,1,[5,36.64264106906414,-0.041168921045484516,-0.1693926940389005],[6,1,-0.025864821209648448,0.7282945669816505]]]],[1,0,[0,1,[14,335.7093857106555,[13,6,-0.03150313894001745,-0.22453147833470544],[2,11,1.1180581743399616,0.30898964456510103]],[14,237.55889114559355,[7,0,2.0983579877438765,2.904032345418273],4.593741357923473]],[8,7,[14,193.82831542702047,[6,3,-0.22526693982828436,-0.18156352318024596],[0,1,-0.14388810198824406,0.6794558083234672]],[14,157.89677066936932,[1,1,0.36140573192962955,-0.07994570625726918],[8,14,1.328434901294133,0.5484773744012617]]]],[1,0,[0,1,[12,6,[0,0,-0.20226246988665603,0.24005106460514855],[10,283.64517745321194,1.1228747849702483,0.45475721681264347]],[10,16.69207593013195,4.007234387258804,1.9530323872787536]],[14,65.89748914574632,[8,10,[6,3,-0.19835337109688503,-0.15570225111830352],[14,19.738102164701566,-0.14080486413431306,0.21352004964744328]],[0,1,[11,380,-0.16510243755415552,-0.11264718451752283],[5,13.145964718137392,-0.16940548902496216,0.5218145984643472]]]],[1,0,[0,1,[14,453.9854764812021,[0,0,-0.17799097350025725,0.32091986956810153],1.0041826099927849],[5,25.59391497137567,3.4713244386003876,1.6765308369423637]],[14,65.89748914574632,[8,12,[6,3,-0.17556791802829771,-0.1340704587830439],[5,19.738102164701566,-0.10217745583989485,0.3377994886472183]],[0,1,[5,43.350344520564256,-0.061307647004034925,-0.12245232524506897],[5,13.145964718137392,-0.14907683034196695,0.4591968466486256]]]],[1,0,[0,1,[12,6,[0,0,-0.15663205668022645,0.1727345525043586],[10,283.64517745321194,0.9117771823405871,0.320680202021473]],[14,237.55889114559355,[10,29.460057510425425,0.9739677768508641,2.048023674334044],3.4144950279842194]],[14,65.89748914574632,[8,12,[3,4,-0.10501444151795887,-0.1495209885402778],[14,11.994320146829907,-0.26870315243978987,0.0191823713886312]],[0,1,[5,36.64264106906414,0.004387465834535202,-0.1028340074309595],[6,1,-0.057143846947674846,0.48422055158494043]]]],[1,0,[12,8,[0,1,[8,1,-0.04227660322632854,0.5318095447363518],[7,1,0.6550128766323495,2.046479218653335]],3.0869692984522112],[8,8,[14,193.82831542702047,[14,67.88344536425599,-0.12262196730537579,-0.27269912865370843],[0,1,-0.08610747565697283,0.4349688902719271]],[7,2,[11,342,-0.09044375231016435,0.16083637730914188],[14,30.082567760691113,0.280036565923303,1.2071820816553132]]]],[1,0,[12,8,[0,1,[7,2,-0.05369545120453579,0.43822967313505273],[13,7,1.543176832101407,0.21110295133283]],2.7165329826379465],[8,9,[14,193.82831542702047,[14,67.88344536425599,-0.10860552027579443,-0.22228220524352352],[0,1,-0.07577457857813602,0.3933276861073975]],[7,2,[6,1,-0.08407874198225808,0.1567753567280443],[2,10,1.2016331246642091,0.15816921039720375]]]],[1,0,[0,1,[12,5,[5,10.459567383900586,-0.1269587642116929,-0.06409724954408359],[10,297.68382022723114,0.5408359394065766,-0.02417219896549837]],[10,9.664366672003563,2.654566164140253,[14,208.84585893015304,1.3388694620430845,0.4920021103239654]]],[14,65.89748914574632,[5,11.994320146829907,[8,18,-0.10178979138937644,-0.26441523475088663],[11,97,-0.07420143912301155,0.15053183958598015]],[0,1,[11,380,-0.10001987214331859,-0.05441891868311652],[7,2,0.094479756255918,0.9375768852386042]]]],[1,0,[12,8,[7,3,[3,0,-0.2133053414658914,0.33971938847616656],1.1121687002803882],2.294093490538677],[11,342,[6,1,[14,17.301141547678476,-0.09712443608618855,-0.2763499603802125],[10,27.407164589933544,0.1383774775515598,-0.08075174962430366]],[0,1,[14,193.24891932852867,-0.0768743901159583,-0.0522375769010357],[10,16.41099784930204,-0.008716741632116352,0.45905929384510713]]]],[1,0,[0,1,[6,19,[5,41.02621817817898,-0.13283902733734776,0.391917051720534],-0.24152647180373274],[5,25.20743306432147,2.2142377112216756,0.6840540835562077]],[5,13.150464840608251,[10,16.28203836905053,[14,73.86109439939221,-0.082921805317319,-0.2774293975074894],[8,20,0.4654740769714735,-0.07076832861607327]],[0,1,[11,380,-0.08014866853526059,-0.04162013921301868],[11,450,0.05612609120564757,0.40909827118134356]]]],[1,0,[12,8,[7,3,[3,0,-0.2609152193529579,0.24028053604765012],0.9245813280036702],1.9451505169332324],[11,640,[10,7.0451445604216545,[5,14.574154194556343,-0.09688483778450342,0.06252821715827643],[0,1,-0.06070093768558697,0.10874657535157334]],[5,33.90091737292728,0.6081822207399936,0.05264516231134757]]],[1,0,[0,1,[6,19,[5,41.02621817817898,-0.13718293212958438,0.2998255951513533],-0.3203082511962937],[10,9.664366672003563,1.9427595626613325,[14,208.84585893015304,0.963489010054674,0.1563373989753664]]],[11,450,[2,3,[8,22,-0.022040449801297973,0.4432433675199179],[1,2,-0.03854593025039195,-0.09952802286025667]],[0,1,[2,7,-0.015812287980538124,-0.04467253926801037],[2,15,0.34938491918363307,-0.17283896397979]]]],[1,0,[12,8,[7,1,[3,2,0.07836186614093761,-0.669172092990892],[0,1,0.10821128313317917,1.2227880164382434]],1.6615273255282534],[11,342,[6,2,[14,15.94966622620991,-0.06300524869079727,-0.21101899486925155],[10,27.407164589933544,0.27170349428540225,-0.05523974608502674]],[0,1,[2,11,-0.026583172794921058,-0.043366789506054576],[7,2,0.06491957809125154,0.8784406867041739]]]],[1,0,[2,20,[7,3,[6,2,-0.30867582476096056,0.13619297660183413],0.6861102504173153],1.4480129772220158],[5,13.150464840608251,[14,73.74250756730089,[14,55.36146842915702,-0.056574306365603,0.10439859836137777],[10,8.199619252863094,-0.2852331772816476,0.09389794357587422]],[0,1,[10,294.38317297162916,0.03400823098653737,-0.043173793937930985],[2,13,0.17485798957565352,-0.14529491630080538]]]],[1,0,[12,8,[6,17,[3,2,0.046828780070269735,-0.4865360502929474],[14,239.92296753609872,1.0002060681223763,0.08711710550173675]],1.405577420967211],[11,640,[10,7.0451445604216545,[5,3.8879095604854883,-0.0264689692051566,-0.09777654646203444],[10,33.828396548473734,0.11147501774379623,-0.025470505755823214]],[5,35.13996331906914,0.4853935071724616,0.0332897889072969]]],[1,0,[2,20,[13,6,[14,195.15356561040375,0.7758395175363481,0.06727292487966137],[14,277.86215262926197,-0.33697306663336046,0.14251714374986751]],1.2294189284811448],[11,526,[1,2,[8,12,-0.03489310888469964,0.10501610067244156],[8,8,-0.0366097048102644,-0.13690878217787708]],[0,1,[5,34.782916504351974,-0.042411407227731665,0.0012365215986443585],[2,14,0.3864155848922005,-0.16289284809795598]]]],[1,0,[0,1,[6,19,[2,10,0.20630839300351328,-0.17410037739613393],-0.5156392780210763],[14,217.87188869949614,[8,1,-0.29939722667579954,0.796039337631273],1.5748463400264898]],[11,342,[2,3,[8,22,-0.03472423714396476,0.42448104930895525],[0,1,-0.029037511541760125,-0.0797234238090153]],[2,15,[8,13,0.005400376643640051,0.2217907153246105],[8,17,-0.019600002543814683,-0.2845238387531797]]]],[1,0,[3,0,[5,47.28513756339826,-0.6465457608464482,-0.23614040359709065],[0,1,[6,19,0.06418878379406029,-0.45376256465854714],[3,2,2.5823690177411813,0.13707313631522913]]],[5,14.374043030758195,[14,79.74879022772608,[10,16.28203836905053,-0.03801171239082435,0.13023862069789316],[10,7.0451445604216545,-0.26559850827818476,-0.04042002073903546]],[0,1,[10,294.38317297162916,0.037133209242748745,-0.02918994301432286],[7,3,0.060273066133880976,0.5574719212983286]]]],[12,8,[13,7,[14,65.89748914574632,[11,418,-0.031889491823229074,0.0687359040423239],[7,3,0.0376921274437841,0.43449766235882875]],[5,17.665361308492194,[14,135.80704483825144,-0.06945188779497072,0.36110730295562643],[7,0,-0.7801466897458792,-0.21040225387048742]]],[5,33.291392538556686,2.072833656499248,[14,547.9181071972732,[10,362.8438719952874,0.2481756961018903,-0.006603049218613446],-0.36628349736115107]]],[1,0,[2,20,[13,6,[10,362.9883400566133,0.04159315146012786,0.7709303470790209],[0,1,-0.00873225888267193,-0.46328994448562333]],1.055977423416457],[11,640,[1,1,[8,13,-0.03195428935323514,0.18668845627415293],[8,15,-0.014869013151844052,-0.07261849816046206]],[5,35.13996331906914,0.3783828579964937,0.028984783599421332]]],[12,8,[2,23,[2,15,[7,3,-0.008771864591967554,0.12668869059680649],[1,0,-0.3777085072296143,-0.046661448381293644]],[8,0,[11,76,0.05654896657535177,-0.03910382640157471],0.3985258337930602]],[5,33.291392538556686,1.8289202262294226,[2,20,[10,349.43928280434477,0.37487197073637685,-0.019575992816702175],-0.35804651536275345]]],[3,0,[1,0,[5,47.28513756339826,-0.6468567902600528,-0.18732777918399415],[10,279.69434936835887,[10,79.10619094285684,-0.0280503568404755,0.20208577840337125],-0.1796181347443904]],[1,0,[5,16.317788064189624,1.4024337778776907,[2,13,0.2355655843484797,-0.5880156671584591]],[11,526,[1,2,0.0056049092247122375,-0.0480342247090332],[0,1,-0.0008291032529234531,0.17833829661863032]]]],[12,8,[13,7,[11,342,[14,117.0349428128465,-0.029078920415449797,0.08371156931537341],[8,13,-0.006394509642243092,0.2817142993567426]],[5,17.665361308492194,[14,148.8201765508187,-0.056174683274223584,0.3995211492322764],[12,6,-0.6402756042476023,-0.14250788217950197]]],[5,33.291392538556686,1.6165802671186484,[14,547.9181071972732,[14,355.6994764791492,0.19293614913968515,0.0012854153961931831],-0.3209348621077585]]],[3,0,[1,0,[5,47.28513756339826,-0.5990880112110326,-0.15612295943700008],[5,39.216661882577334,[10,79.10619094285684,-0.021095588147839205,0.18120967563661927],-0.15926112466151435]],[3,1,[2,19,[6,16,0.12178141628020314,-0.1359603358516456],1.88807644509287],[7,0,[1,0,-0.4557325140500869,-0.022633186368913136],[0,1,-0.019857181366707864,0.23646156410479452]]]],[1,0,[2,20,[13,6,[10,362.9883400566133,0.07416755689409518,0.6834917379208418],[14,277.86215262926197,-0.4027338278042562,0.03955187412317183]],0.9255990430266853],[11,450,[1,3,[11,342,-0.02333783643849292,0.0331257013124999],[8,14,-0.027296569224265384,-0.2951292159717247]],[2,15,[8,8,0.010058283680129202,0.20226800894325767],[8,20,0.0005963748167385065,-0.25898093588496823]]]],[14,547.9181071972732,[1,0,[2,20,[7,1,-0.23025407608416396,0.3011752120539188],1.489389297618322],[11,640,[6,1,-0.028991614694875614,0.004658729417701788],[2,7,-0.03216300869554133,0.2846767361120042]]],-0.3081120123323922],[3,0,[1,0,[5,47.28513756339826,-0.5853667905471206,-0.170119154383622],[10,279.69434936835887,[11,380,-0.01831535173767516,0.17449188865178322],-0.14202194359335968]],[1,0,[0,1,[6,19,-0.03796275283383622,-0.48429154669239083],[3,2,2.0113471057496444,0.08910661099560763]],[11,526,[1,2,0.0049419111748683535,-0.03591485179970668],[2,14,0.10304535559361966,-0.051198940829097345]]]],[5,65.46301529914618,[1,0,[0,1,[6,10,0.13906394865396585,-0.2708623535944096],[14,194.06524179601465,-0.05022588343105849,1.2980484764473867]],[5,14.374043030758195,[14,79.74879022772608,-0.01066625795973234,-0.14715788979230185],[10,33.828396548473734,0.1261424564502936,-0.010174863767694586]]],-0.289909111613613],[14,339.5236074806777,[5,65.46301529914618,[7,3,[12,6,-0.011148857235448483,-0.41369939269252115],[0,1,-0.017903911359215326,0.5612045763294421]],-0.4367409078287172],[14,354.74023940085425,1.8807603739946146,[2,19,[10,297.68382022723114,0.23789407847753055,-0.020868483920327946],[3,7,-0.6436697084718467,0.017763290734294283]]]],[12,8,[13,7,[7,3,[11,342,-0.02189047868133631,0.04346728366290272],[10,514.8551027763266,0.4316759080648314,-0.0318811136573668]],[5,18.364413011065295,[3,15,-0.08418559536445572,0.10982940426608705],[10,170.86273000788074,-0.770203214961397,-0.15748805535915003]]],[14,341.8400758832537,1.1095757561337043,[2,19,[10,385.4669376107066,0.3057960765043669,-0.014689881302203008],[10,714.4104003291393,-0.6127933767784846,0.0345562135704256]]]],[3,0,[0,1,[10,187.20676009676242,[5,0.2206360481368071,0.004315433595236307,0.37926733759371273],-0.1239244634219094],[1,1,-0.9586689868804409,[6,9,0.06658693826888255,-0.07434826554268194]]],[3,1,[2,19,[6,16,0.09202907635061756,-0.12418265165515827],1.5695719111298685],[7,0,[1,0,-0.44673975859533027,-0.012976146259602464],[0,1,-0.012976778981274386,0.1621858030303307]]]],[14,339.5236074806777,[5,65.46301529914618,[7,3,[12,6,-0.008289703215753955,-0.4176326172541606],[0,1,-0.014777291166538283,0.43671036300486027]],-0.36637145297617174],[14,354.74023940085425,1.636217922227095,[11,342,[5,48.24744766557894,-0.4609516483057014,-0.008212159868566651],[5,42.33153581827793,0.1077338928601732,-0.002998630090823841]]]],[12,8,[13,7,[11,418,[2,23,-0.009237533627672717,0.11147206571899398],[8,13,-0.005932331590837848,0.3985521011804252]],[5,18.364413011065295,[3,15,-0.07552275449436291,0.0988681358830281],[10,170.86273000788074,-0.6741409479144451,-0.12760009744309356]]],[6,13,1.2826212752347452,[11,450,[3,4,-0.3932277499457876,-0.020419588188578627],[7,3,-0.004302858398777259,0.16178096386894147]]]],[3,0,[0,1,[2,19,[6,14,0.2034217645396848,-0.06247089414473156],-0.1614608249950218],[1,1,-0.8588000714284925,[6,9,0.03145471817864231,-0.07717711084504882]]],[1,0,[5,16.65636526521067,1.1114955849785249,[2,13,0.14875063442122008,-0.7242028293025289]],[3,15,[8,19,-0.0014228685147693134,-0.09674676961045331],[8,23,-0.004008160590686022,0.19728869956825415]]]],[3,0,[0,1,[2,19,[1,0,0.25269566893913326,0.012080296198123229],-0.14208552599561916],[1,1,-0.7557440628570737,[6,9,0.02768015199720521,-0.06791585754364292]]],[3,1,[2,19,[6,16,0.08250693754404867,-0.10926772398785838],1.34881163760397],[7,0,[1,0,-0.4612453006839937,-0.010089642905911021],[0,1,-0.01009241283143309,0.13800313565692934]]]],[5,12.33917443142255,[14,91.00398471743173,[8,19,[5,11.056299033225933,-0.011800312378637608,0.27114104630793745],[4,5,-0.24911714883885896,-0.006707223529859579]],[3,7,-0.708307989337769,[6,0,-0.23454956695895277,0.11574703658672907]]],[6,0,[2,20,[2,14,0.04838890880667926,-0.48555462483150563],2.014655181866378],[2,0,[6,12,0.39204355931632695,-0.022013584381233915],[14,547.9181071972732,-0.0015822135791999639,-0.33730598814592305]]]],[12,8,[13,8,[11,418,[7,1,-0.01861992140150696,0.028888715930766116],[8,13,-0.005822483385068302,0.3585563060297799]],[14,166.3859185834425,[3,14,-0.08564489198676457,0.07657743517058958],-0.556172605686825]],[5,33.291392538556686,1.1246012339436673,[2,20,[10,349.43928280434477,0.18589314340197327,-0.009620204894890539],-0.23366864435690107]]],[14,339.5236074806777,[5,65.46301529914618,[7,3,[12,6,-0.006645250853572165,-0.3543827295326137],[0,1,-0.014388723875472293,0.3583793344945029]],-0.29953308267013873],[6,13,1.3342098919084924,[1,1,[14,421.48107552133797,-0.037545728010974694,-0.42212635475256166],[14,381.12742811252724,-0.12729934570798435,0.02403918982159612]]]],[3,0,[14,259.1061909428568,[5,12.237629604701533,[0,0,0.0418225126529534,-0.4043494180334222],[10,270.9227506320057,0.37972447355206057,-0.046451917636044386]],[0,1,-0.07508029464394327,-0.6931009714566824]],[1,0,[3,1,1.0136564083530257,[10,29.460057510425425,-0.45974766543195994,0.18297317747764424]],[3,15,[8,19,-0.00265928135712133,-0.09287224466043126],[8,23,-0.00009072581594314573,0.17821900538489183]]]],[2,21,[2,20,[13,6,[1,0,0.2757453951251824,-0.00027899869192794964],[1,0,-0.19365241784367737,-0.013200449720082648]],[3,1,1.532357525414053,[1,1,-0.0986467388492205,0.02528685526286398]]],[3,1,-0.6821270158789741,[6,2,[14,49.2828454585553,-0.014622625099053618,-0.28701716860595233],[5,47.34436926763061,0.17963275570171353,0.016215167635571574]]]],[3,0,[14,259.1061909428568,[2,20,[14,41.53921514471355,0.01240018342045021,0.14608023123668074],-0.27261660164902773],[0,1,-0.05531465483612275,-0.6033188854026074]],[1,0,[5,16.65636526521067,0.9967995666813996,[2,13,0.103327516091564,-0.6289905960637295]],[3,8,[8,22,-0.0063472239822846685,-0.29295328277829713],[8,23,-0.004664747689062917,0.08441992337599302]]]],[14,339.5236074806777,[5,65.46301529914618,[2,16,[11,640,0.006573061128326539,0.2665391715971099],[1,0,-0.28882164002973965,-0.02626957696608555]],-0.2753584956250665],[14,354.74023940085425,1.3345845891903478,[11,342,[5,48.24744766557894,-0.45255066790101983,-0.01793349115073796],[5,42.33153581827793,0.12868703196095618,-0.000586367183946685]]]],[3,0,[14,259.1061909428568,[5,12.237629604701533,[8,0,0.0290839175030124,-0.34667158238108],[10,270.9227506320057,0.3175875684348902,-0.03728105914827628]],[0,1,-0.03517201237476578,-0.5515599791843063]],[1,0,[0,1,[13,8,-0.07928779878402087,-0.46902552550804416],[3,2,1.5025503883153493,0.08224927457187846]],[3,8,[8,23,-0.009130471508143102,-0.2895112019980786],[8,23,-0.004244240249202825,0.07323680601070967]]]],[14,339.5236074806777,[5,65.46301529914618,[7,3,[12,6,-0.005800030780424025,-0.31189396883212456],[1,1,0.367475263596952,-0.007129583104080636]],-0.2714513899546315],[8,0,[14,356.8364503789551,-0.299492796614604,[1,0,-0.16442102340348308,0.01562730778966614]],1.2941376395491266]]]}
+
+const advise=(()=>{
+// The learner ranks interventions. Only the water solver can supply the displayed results.
+function evaluateCity(map,event){
+ const sim=start(map,event)
+ while(sim.t<60)sim.step()
+ const homes=affected(map,sim.water)
+ const exposed=new Set()
+ for(let i=0;i<C;i++)if(sim.water[i]>=20&&buildings.includes(keyAt(map,i)))exposed.add(rootAt(map,i))
+ let excess=0
+ sim.water.forEach((d,i)=>{if(!channels.includes(keyAt(map,i)))excess+=Math.max(0,d-20)})
+ return {water:sim.water,exposed,homes,wet:sim.wet,peak:sim.peak,excess,loss:4*homes+sim.wet+excess/500}
+}
+const tryAction=(map,i,k)=>k==='clear'?clearDrains(map):edit(map,i,k)
+const actions=['clear','garden','well','tree','forest']
+function candidates(map,base,event){
+ const kinds=map.map((_,i)=>keyAt(map,i))
+ const available=i=>['grass','concrete'].includes(map[i])
+ const choices=[]
+ const clogged=map.flatMap((k,i)=>k==='drain'?[i]:[])
+ for(let i=0;i<C;i++){
+  if(!available(i)&&map[i]!=='drain')continue
+  const x=i%N,y=Math.floor(i/N)
+  let wet=0,risk=0,near=0,deep=0,drains=0
+  for(let v=Math.max(0,y-2);v<=Math.min(N-1,y+2);v++)
+   for(let u=Math.max(0,x-2);u<=Math.min(N-1,x+2);u++){
+    const j=v*N+u,d=base.water[j]
+    if(channels.includes(kinds[j]))continue
+    if(d>=20)wet++
+    if(d>=20&&buildings.includes(kinds[j]))risk++
+    if(Math.abs(d-20)<10)near++
+    if(kinds[j]==='clear')drains++
+    deep+=Math.max(0,d-20)
+   }
+  for(const k of actions){
+   if((k==='clear')!==(map[i]==='drain')||k==='clear'&&i!==clogged[0])continue
+   const zone=k==='clear'?clogged:cells(i,k)
+   if(!zone.length||k!=='clear'&&!zone.every(available))continue
+   const soak=zone.reduce((sum,j)=>sum+items[k][2]-items[map[j]][2],0)
+   const features=[event,actions.indexOf(k),x,y,Math.min(x,y,N-x-1,N-y-1),base.water[i],wet,risk,near,drains,deep,soak,zone.filter(j=>base.water[j]>=20).length,zone.length,zone.reduce((sum,j)=>sum+base.water[j],0)]
+   choices.push({i,k,features})
+  }
+ }
+ return choices
+}
+function predictGain(model,f){
+ let score=model.mean
+ for(let node of model.trees){
+  while(Array.isArray(node))node=f[node[0]]<=node[1]?node[2]:node[3]
+  score+=node
+ }
+ return score
+}
+async function advise(map,event,model,active=()=>true){
+ const base=evaluateCity(map,event)
+ const options=[]
+ if(!base.wet)return {base,options}
+ const all=candidates(map,base,event)
+ for(const a of all)a.score=predictGain(model,a.features)
+ all.sort((a,b)=>b.score-a.score)
+ // Reserve trials for each intervention so a single type cannot dominate the shortlist.
+ const shortlist=actions.flatMap(k=>all.filter(a=>a.k===k).slice(0,4))
+ for(const {i,k} of shortlist){
+  if(!active())return null
+  const after=evaluateCity(tryAction(map,i,k),event)
+  if([...after.exposed].every(id=>base.exposed.has(id))&&after.wet<=base.wet&&after.peak<=base.peak&&after.loss<base.loss&&
+   (after.homes<base.homes||after.wet<base.wet||after.excess<base.excess-1)){
+   options.push({i,k,after})
+  }
+  await new Promise(resolve=>setTimeout(resolve,0))
+ }
+ options.sort((a,b)=>a.after.loss-b.after.loss)
+ return {base,options:options.filter((a,n)=>options.findIndex(b=>b.k===a.k)===n).slice(0,3)}
+}
+;return advise})();
+const {route,mark}=(()=>{
+
+
+
+
+
+// Every option starts from a fresh copy of the same practice town.
+const lessons=[
+ ['Mulai bersama Bubu','house'],
+ ['Pohon & akar','tree',1,'Ganti sepetak beton. Bandingkan air yang meresap lewat rumput dan tanah di sekitar pohon.',
+ ['grass','tree'],'Mengapa tanah di bawah pohon perlu dibiarkan terbuka?',['Supaya air punya jalan masuk ke tanah','Supaya hujan berhenti di atas pohon'],0,'Akar membantu tanah menyerap air. Satu pohon belum tentu langsung mengurangi luas genangan.'],
+ ['Taman resapan','garden',2,'Ubah halaman beton menjadi taman cekung atau area main berpasir. Amati resapan dan bangunan terdampak.',
+ ['garden','play'],'Apa manfaat cekungan taman saat hujan?',['Mendorong semua air langsung ke jalan','Menahan air agar sempat meresap'],1,'Tanah terbuka membantu resapan. Taman juga dapat menampung air sementara. Luas kedua pilihan berbeda.'],
+ ['Selokan bersih','drain',1,'Bandingkan satu selokan baru yang tersumbat dengan kondisi setelah seluruh kisi dibersihkan.',
+ ['drain','clear'],'Selokan baru sudah dipasang. Mengapa masih perlu diperiksa?',['Sampah dapat menutup jalan masuk air','Selokan baru membuat tanah berhenti menyerap air'],0,'Kisi yang tertutup tidak bisa membuang air lewat pipa. Di lingkunganmu, laporkan sumbatan kepada orang dewasa atau petugas.'],
+ ['Sumur resapan','well',2,'Ruang di halaman hanya satu petak. Uji sumur resapan dan pasir pada tempat yang sama.',
+ ['well','beach'],'Mengapa air bisa terlihat di dalam sumur meski resapan naik?',['Sumur menutup seluruh tanah','Cekungan menerima air dari petak di sekitarnya'],1,'Sumur di permainan lebih rendah. Air mengalir ke dalamnya sambil meresap. Genangan di satu titik perlu dibaca bersama hasil seluruh kota.'],
+ ['Hutan & kebun','forest',1,'Sekolah punya lahan untuk ditanami. Bandingkan hutan dengan kebun buah.',
+ ['forest','orchard'],'Apa yang harus diperhatikan saat membandingkan resapan total?',['Luas lahan serta jenis penutup tanah','Hanya warna daun pada pohonnya'],0,'Hutan memakai sembilan petak, kebun enam. Luas dan daya serap tiap petak sama-sama memengaruhi hasil.'],
+ ['Halaman sekolah','field',1,'Bandingkan lapangan berumput dan area main dengan halaman beton. Coba juga jalan beraspal.',
+ ['field','play','road'],'Halaman tetap digunakan untuk bermain. Apa yang membantu mengurangi limpasan?',['Mengaspal semua lahan kosong','Menyisakan permukaan yang bisa menyerap air'],1,'Lapangan dan pasir area main masih menerima air. Jalan dan beton di permainan tidak menyerap air.'],
+ ['Sawah & rawa','rice',2,'Amati dua lahan rendah yang menerima aliran dari sekitarnya. Periksa bangunan terdampak juga.',
+ ['rice','marsh'],'Mengapa persentase genangan saja bisa menyesatkan?',['Semua petak air dianggap bangunan','Rawa tidak masuk hitungan daratan yang tergenang'],1,'Sawah dihitung sebagai daratan dan rawa sebagai perairan. Bandingkan juga resapan serta bangunan di sekelilingnya.'],
+ ['Kolam & waduk','basin',2,'Bandingkan ruang penampung kecil dan besar di tengah kawasan. Lihat ke mana air berkumpul.',
+ ['pond','basin'],'Apa yang terjadi jika ruang penampung penuh?',['Air tambahan bisa meluap ke sekitarnya','Semua hujan berikutnya akan hilang'],0,'Kolam dan waduk menyediakan ruang simpan terbatas. Keduanya tidak dihitung sebagai petak darat.'],
+ ['Jalur sungai','bridge',2,'Jalan memutus aliran dari hulu. Buka kembali jalurnya dengan sungai atau jembatan.',
+ ['river','bridge'],'Pilihan mana yang menjaga jalur air sekaligus menghubungkan jalan?',['Menimbun sungai dengan aspal','Membangun jembatan di atas aliran'],1,'Air dapat mengalir di bawah jembatan. Ikuti sungai sampai tepi pulau dan periksa apakah ada bagian lain yang terputus.'],
+ ['Bukit & tanggul','wall',2,'Uji tanah tinggi dan tanggul. Periksa apakah luas genangan di seluruh kota ikut turun.',
+ ['wall','hill'],'Jika petak tinggi kering, apa yang masih perlu diperiksa?',['Ke mana air berpindah dan siapa yang terdampak','Apakah petak tinggi terlihat lebih bagus'],0,'Tanggul membelokkan aliran. Bukit juga mengalirkan air ke tempat rendah. Petak yang dilindungi bisa kering sementara tetangganya lebih basah.'],
+ ['Lokasi bangunan','school',2,'Di pulau kosong, bandingkan lokasi sekolah di dekat hulu dan di tengah pulau. Hujannya sama.',
+ ['near','far'],'Apa pelajaran untuk rumah, toko, pasar, apartemen, halte dan rumah sakit?',['Periksa jalur air sebelum memilih lokasi','Bangun semuanya di titik paling dekat dengan hulu'],0,'Lokasi memengaruhi paparan. Perhatikan juga akses jalan. Hasil ini hanya berlaku pada bentuk pulau dan cuaca yang diuji.'],
+ ['Uji tiga cuaca','tower',0,'Kotanya tetap sama. Coba hujan deras dan luapan dari hulu, lalu bandingkan dengan gerimis.',
+ ['storm','overflow'],'Bagaimana cara menguji satu perubahan kota secara adil?',['Pilih hujan yang lebih ringan setelah perubahan','Pakai cuaca dan durasi yang sama sebelum dan sesudah'],1,'Cuaca yang berbeda menguji ketahanan kota. Untuk menilai satu tindakan, ubah tindakan itu saja.'],
+ ['Tantangan Ruru','owl',1,'Ruru menguji kampung awal. Coba saran terbaiknya, lalu tambahkan satu tindakan lain. Bandingkan hasilnya.',
+ ['ai','combo'],'Mengapa saran Ruru masih perlu diuji?',['Ruru menjamin tidak ada banjir lagi','Ruru hanya memeriksa sebagian pilihan dalam simulasi'],1,'Resapan, penampungan dan saluran bekerja bersama. Uji satu perubahan setiap kali. Memadukan tindakan belum tentu memperbaiki semua ukuran.']
+]
+const labels={near:'Dekat hulu',far:'Tengah pulau',storm:'Hujan deras',overflow:'Sungai meluap',ai:'Saran Ruru',combo:'Gabungkan',clear:'Bersihkan semua'}
+const goal=lessons.length
+const $=id=>document.getElementById(id)
+const fmt=v=>v.toLocaleString('id-ID',{maximumFractionDigits:2})
+const at=(a,i,k)=>edit(a,i,k)
+async function experiment(n,active=()=>true){
+ const [, ,weather,,keys]=lessons[n]
+ const base=n===11?template('blank'):n>=12?template():template('tour')
+ const point=n===9?106:312
+ if(n===9)base[point]='road'
+ if(n===3)base[point]='drain'
+ let first,second
+ if(n===13){
+  const a=await advise(base,weather,learner,active)
+  if(!active())return
+  first=a.options[0]
+  const next=first.k==='clear'?clearDrains(base):at(base,first.i,first.k)
+  const b=await advise(next,weather,learner,active)
+  if(!active())return
+  second=b.options[0]
+ }
+ const doAction=(a,o)=>o.k==='clear'?clearDrains(a):at(a,o.i,o.k)
+ const actionName=o=>o.k==='clear'?'bersihkan semua selokan':items[o.k][0].toLowerCase()+' di baris '+(1+Math.floor(o.i/N))+', kolom '+(1+o.i%N)
+ return ['base',...keys].map((key,j)=>{
+  let map=base,event=weather,i=point,k=key,tag=labels[key]||items[key]?.[0],description=''
+  if(n===11){
+   i=key==='near'?7:312;k='school'
+   if(j)map=at(base,i,k)
+  }else if(n===12){event=j;i=-1}
+  else if(n===13){
+   if(j){
+    const o=j===1?first:second
+    map=doAction(base,first)
+    if(j===2)map=doAction(map,second)
+    i=o.i;k=o.k
+    description=(j===1?'Pertama, ':'Lalu, ')+actionName(o)+'.'
+   }else i=-1
+  }else if(key==='clear')map=clearDrains(base)
+  else if(j)map=at(base,i,key)
+  else k=base[i]
+  if(!j)tag=n===12?'Gerimis':n===3?'Kisi tersumbat':n===9?'Jalan':n===11?'Lahan kosong':n===13?'Awal':'Beton'
+  if(n===3&&key==='drain'){
+   // The first comparison adds a clogged inlet. The second opens every outlet.
+   tag='Tambah selokan';i=point+1;map=at(base,i,'drain')
+  }
+  if(n===3&&key==='clear'){i=point+1;map=clearDrains(at(base,point+1,'drain'))}
+  const sim=start(map,event)
+  while(sim.t<60)sim.step()
+  return {map,sim,tag,i,k,description,values:[sim.wet,affected(map,sim.water),sim.absorbed/C,sim.exit/C]}
+ })
+}
+
+const memory='bgJourney44'
+const done=new Set()
+try{
+ const saved=JSON.parse(localStorage.getItem(memory)||'[]')
+ if(Array.isArray(saved))for(const id of saved)if(Number.isInteger(id)&&id>=0&&id<goal)done.add(id)
+}catch{}
+let localOnly=false
+const next=()=>lessons.findIndex((_,n)=>!done.has(n))
+function mark(n){
+ done.add(n)
+ try{localStorage.setItem(memory,JSON.stringify([...done]));localOnly=false}catch{localOnly=true}
+}
+const decor=()=>`<div class="shoal" aria-hidden="true">
+ <svg class="reef" viewBox="0 0 1440 200" preserveAspectRatio="none">
+ <defs><g id="kelp"><path d="M0 0Q-40-68-24-96Q-11-102-11-64L0-25Q22-126 31-107Q43-91 0 0M3-5Q19-69 56-64Q58-55 3-5M-1 0Q-70-53-59-64Q-42-69-1 0"/></g></defs>
+ <path fill="#087dba" opacity=".19" d="M0 125Q120 60 290 135T660 143T1050 143T1440 99V200H0Z"/>
+ <g fill="#097fb1" opacity=".4">
+ <use href="#kelp" transform="translate(90 190) scale(1.4)"/><use href="#kelp" transform="translate(215 183) scale(.58)"/>
+ <use href="#kelp" transform="translate(980 200) scale(.57)"/><use href="#kelp" transform="translate(1330 176) scale(-1.1 1.15)"/>
+ <use href="#kelp" transform="translate(1240 190) scale(-.65 .72)"/></g>
+ <path fill="#067cac" opacity=".34" d="M0 155Q100 140 310 181T810 184T1250 161T1440 148V200H0Z"/>
+ </svg>`+Array.from({length:31},(_,n)=>'<i style="left:'+((n*61+23)%99)+'%;top:'+((n*43+6)%91)+'%;width:'+(6+(n*29)%26)+'px;animation-delay:-'+n*.7+'s"></i>').join('')+
+ [0,1,2,3,4,5].map(n=>'<svg class="fish" style="left:'+(n<3?9+n*3:65+4*n)+'%;top:'+(n<3?[61,57,62][n]:[0,0,0,21,27,20][n])+'%;width:'+(n%3===1?38:25)+'px" viewBox="0 0 44 22"><path fill="currentColor" d="M0 1L11 9Q26 -7 44 11Q27 29 11 13L0 21Z"/><circle fill="white" cx="34" cy="9" r="2"/></svg>').join('')+'</div>'
+
+function route({ui,open,finish},focusIndex){
+ let idx=focusIndex??Math.max(0,next())
+ const renderProgress=()=>{
+  $('journeyCount').textContent=done.size+' / '+goal+' selesai'
+  $('trackFill').style.width=100*done.size/goal+'%'
+  $('jump').textContent=next()<0?'Bangun kota →':done.size?'Lanjutkan →':'Mulai →'
+  $('trailHint').textContent=localOnly?'Kemajuan hanya tersimpan selama sesi ini.':next()<0?'Semua gelembung selesai! Pilih lagi untuk mengulang.':'Pilih gelembung untuk mencoba cara mengurangi banjir.'
+ }
+ ui.innerHTML='<section id="trail"><div class="trailTitle">'+owl()+'<div><h2>Jelajah Pulau Hujan</h2><p id="trailHint"></p></div></div>'+
+ '<div class="ocean">'+decor()+'<div id="riverScroll" tabindex="0" aria-label="Jalur belajar. Geser ke samping untuk melihat semua gelembung."><div id="course"><svg id="dashes" aria-hidden="true"></svg>'+
+ lessons.map(([title,k],n)=>'<button id="bubble'+n+'" class="station" aria-label="'+(n+1)+'. '+title+'"><span class="orb">'+(k==='owl'?owl():'<img draggable="false" alt="" src="'+thumb(k)+'">')+'<b>'+(n+1)+'</b></span><span class="bubbleLabel">'+title+'</span></button>').join('')+
+ '</div></div></div><div class="trailFoot"><div class="scrollKeys"><button id="prevWave" aria-label="Geser ke kiri">←</button><button id="nextWave" aria-label="Geser ke kanan">→</button></div><div class="meter"><div><b>Kemajuan</b><span id="journeyCount" aria-live="polite"></span></div><div class="track"><i id="trackFill"></i></div></div><button id="jump" class="yellow"></button></div></section>'
+ const scroll=$('riverScroll'),course=$('course')
+ let step=160,origin=120
+ function show(n,smooth=true){
+  scroll.scrollTo({left:origin+n*step-scroll.clientWidth/2,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})
+ }
+ function layout(){
+  const w=scroll.clientWidth,h=scroll.clientHeight
+  if(!w||!h)return
+  step=Math.min(252,Math.max(w<500?149:164,w/6.45))
+  origin=Math.round(step*.63)
+  const radius=Math.max(26,Math.min(70,h*.135,step*.345))
+  course.style.width=(origin*2+step*(goal-1))+'px'
+  course.style.setProperty('--diam',radius*2+'px')
+  const amplitude=Math.max(0,(h-2*radius-98)*.46)
+  let prior='',d=''
+  lessons.forEach(([title],n)=>{
+   const x=origin+step*n,y=h*.5-16+amplitude*[0,-1,0,1][n%4]
+   if(n)d+=' C'+(x-step*.44)+' '+prior+' '+(x-step*.56)+' '+y+' '+x+' '+y
+   else d='M'+x+' '+y
+   const node=$('bubble'+n)
+   node.style.left=x+'px';node.style.top=y+'px'
+   node.style.setProperty('--shift',-(n%4)*.62+'s')
+   node.classList.toggle('done',done.has(n));node.classList.toggle('here',next()===n)
+   node.querySelector('b').textContent=done.has(n)?'✓':n+1
+   node.setAttribute('aria-label',(n+1)+'. '+title+(done.has(n)?', selesai':''))
+   prior=y
+  })
+  $('dashes').innerHTML='<path class="shadowPath" d="'+d+'"/><path d="'+d+'"/>'
+ }
+ function scrollKeys(){
+  $('prevWave').disabled=scroll.scrollLeft<=1
+  $('nextWave').disabled=scroll.scrollLeft+scroll.clientWidth>=scroll.scrollWidth-2
+ }
+ function refresh(){
+  renderProgress();layout();scrollKeys()
+ }
+ const activate=n=>{
+  idx=n
+  if(n===0)return open()
+  visit(n,()=>{refresh();show(next()===-1?n:next())},m=>{show(m);activate(m)})
+ }
+ lessons.forEach((_,n)=>{
+  const node=$('bubble'+n)
+  node.onclick=()=>activate(n)
+  node.onfocus=()=>{idx=n}
+  node.onkeydown=e=>{
+   if(!['ArrowRight','ArrowLeft'].includes(e.key))return
+   e.preventDefault()
+   idx=Math.max(0,Math.min(goal-1,n+(e.key==='ArrowRight'?1:-1)))
+   $('bubble'+idx).focus({preventScroll:true});show(idx)
+  }
+ })
+ $('jump').onclick=()=>next()<0?finish():activate(next())
+ const move=dir=>{
+  const left=scroll.scrollLeft+dir*Math.max(step,Math.floor(scroll.clientWidth/step-1)*step)
+  idx=Math.max(0,Math.min(goal-1,Math.round((left+scroll.clientWidth/2-origin)/step)))
+  scroll.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+ }
+ $('prevWave').onclick=()=>move(-1);$('nextWave').onclick=()=>move(1)
+ scroll.onscroll=scrollKeys
+ scroll.onwheel=e=>{if(!e.ctrlKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();scroll.scrollLeft+=e.deltaY*(e.deltaMode?25:1)}}
+ let grab=null,dragged=false
+ scroll.onpointerdown=e=>{
+  dragged=false
+  if(e.pointerType==='mouse'&&e.button===0)grab={x:e.clientX,left:scroll.scrollLeft}
+ }
+ scroll.onpointermove=e=>{
+  if(!grab||!e.buttons)return
+  const dx=e.clientX-grab.x
+  if(Math.abs(dx)>6&&!dragged){scroll.setPointerCapture(e.pointerId);dragged=true}
+  if(dragged)scroll.scrollLeft=grab.left-dx
+ }
+ scroll.onpointerup=scroll.onpointercancel=()=>{grab=null}
+ scroll.addEventListener('click',e=>{if(dragged&&e.detail){e.stopPropagation();dragged=false}},true)
+ const observer=new ResizeObserver(()=>{if(!scroll.isConnected){observer.disconnect();return}layout();show(idx,false);scrollKeys()})
+ refresh();show(idx,false);scrollKeys();observer.observe(scroll)
+}
+
+let request=0
+async function visit(n,refresh,advance){
+ const dialog=$('modal'),token=++request
+ const [title,,,intro,,question,answers,correct,reason]=lessons[n]
+ const active=()=>token===request&&dialog.open&&!!$('fieldLab')
+ dialog.innerHTML='<section id="fieldLab"><div class="labHeader"><button id="returnPath">← Jalur belajar</button><span>Gelembung '+(n+1)+' / '+goal+'</span></div><h2 id="title">'+title+'</h2><p>'+intro+'</p><div id="lessonBody"><progress></progress><p>Ruru sedang menguji kota…</p></div></section>'
+ const close=()=>{dialog.close();refresh()}
+ $('returnPath').onclick=close
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+ $('returnPath').focus()
+ const list=await experiment(n,active)
+ if(!active())return
+ const seen=new Set([0])
+ let selected=0,flooded=false,zoomed=n!==11&&n!==12&&n!==13,solved=false
+ $('lessonBody').innerHTML='<div id="trialButtons">'+list.map(({tag},j)=>'<button id="trial'+j+'">'+tag+'</button>').join('')+'</div>'+
+ '<div class="trialGrid"><div id="sceneBox"><canvas width="720" height="440" id="trialCity" aria-label="Peta percobaan"></canvas><div class="trialActions"><button id="floodView"></button><button id="trialZoom"></button></div></div>'+
+ '<div class="numbers"><b id="measure"></b><table><thead><tr><th>Setelah 1 jam</th><th>Awal</th><th>Uji</th></tr></thead><tbody id="trialData"></tbody></table><small id="noted"></small></div></div>'+
+ '<div id="checkLab"></div>'
+ function render(){
+  const {map,sim,tag,i,k,description,values}=list[selected]
+  list.forEach((_,j)=>{
+   const button=$('trial'+j)
+   button.setAttribute('aria-pressed',selected===j)
+   button.classList.toggle('tried',seen.has(j))
+  })
+  const c=$('trialCity'),flat=!supports3D()
+  const scale=flat?16:18
+  const cam={x:360,y:220,flat,turn:0,tilt:flat?Math.PI/2:.73,angle:flat?0:.57,zoom:zoomed&&i>=0?scale*3.35:scale}
+  if(zoomed&&i>=0){
+   const [x,y]=project(cam,i)
+   cam.x+=360-x;cam.y+=215-y
+  }
+  const preview=i<0||n===11&&!selected?null:{index:i,key:k,ok:true}
+  draw(c,cam,map,-1,flooded?sim:null,false,0,false,preview)
+  $('floodView').textContent=flooded?'Sebelum hujan':'Lihat genangan'
+  $('trialZoom').hidden=i<0
+  $('trialZoom').textContent=zoomed?'Seluruh kota':'Perbesar'
+  $('measure').textContent=storms[sim.event][0]+' · '+tag
+  $('trialData').innerHTML=['Luas tergenang','Bangunan basah','Meresap (mm)','Keluar (mm)'].map((label,j)=>{
+   const a=list[0].values[j],b=values[j],format=j===0?coverage:fmt
+   return '<tr><th>'+label+'</th><td>'+format(a)+'</td><td class="'+(format(a)!==format(b)?'diff':'')+'">'+format(b)+'</td></tr>'
+  }).join('')
+  $('noted').textContent=description||'Air meresap dan keluar dihitung rata-rata per petak. Angka berasal dari simulasi.'
+ }
+ function check(){
+  if(solved)return
+  const pending=list.filter((_,j)=>!seen.has(j))
+  if(pending.length){
+   $('checkLab').innerHTML='<div class="coach">'+owl()+'<div><b>Coba pilihan lain</b><br>Ketuk '+pending.map(a=>a.tag).join(' dan ')+' untuk membandingkan hasil.</div></div>'
+   return
+  }
+  if($('answer0'))return
+  $('checkLab').innerHTML='<h3>'+question+'</h3><div class="decide">'+answers.map((v,j)=>'<button id="answer'+j+'">'+v+'</button>').join('')+'</div><div role="status" id="response"></div>'
+  $('checkLab').scrollIntoView({block:'nearest'})
+  answers.forEach((_,j)=>$('answer'+j).onclick=()=>{
+   if(solved)return
+   const good=j===correct
+   $('answer'+j).classList.add(good?'yes':'no')
+   $('answer'+j).disabled=true
+   $('response').innerHTML='<div class="coach">'+owl()+'<div><b>'+(good?'✓ Tepat!':'Coba lagi.')+'</b> '+reason+'</div></div>'
+   if(good){
+    solved=true;mark(n);refresh()
+    $('answer'+(1-j)).disabled=true
+    const m=next()<0?-1:n+1<goal?n+1:next()
+    $('response').insertAdjacentHTML('beforeend','<div class="labEnd"><button id="toTrail">Lihat jalur</button>'+(m>=0?'<button class="yellow" id="goNext">Lanjut →</button>':'')+'</div>')
+    $('toTrail').onclick=close
+    if(m>=0)$('goNext').onclick=()=>{if(m===0)dialog.close();advance(m)}
+   }
+   $('response').scrollIntoView({block:'nearest'})
+  })
+ }
+ list.forEach((_,j)=>$('trial'+j).onclick=()=>{seen.add(j);selected=j;render();check()})
+ $('trialZoom').onclick=()=>{zoomed=!zoomed;render()}
+ $('floodView').onclick=()=>{flooded=!flooded;render()}
+ render();check()
+}
+;return {route,mark}})();
+const {ambience,hoot}=(()=>{// One short, locally synthesised click per button activation, including keyboard clicks.
+let audio,enabled=true
+try{enabled=localStorage.bgSound!=='off'}catch{}
+const toggle=document.getElementById('sound')
+function indicate(){
+ if(!toggle)return
+ toggle.title=enabled?'Matikan suara':'Aktifkan suara'
+ toggle.setAttribute('aria-label',toggle.title)
+ toggle.setAttribute('aria-pressed',String(enabled))
+ toggle.querySelector('path').setAttribute('d','M3 9h4l5-4v14l-5-4H3z '+(enabled?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6'))
+}
+indicate()
+function ping(){
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext
+  if(!Audio)return
+  audio??=new Audio()
+  if(audio.state==='suspended')audio.resume().catch(()=>{})
+  const tone=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime
+  tone.type='sine'
+  tone.frequency.setValueAtTime(850,t)
+  tone.frequency.exponentialRampToValueAtTime(490,t+.066)
+  gain.gain.setValueAtTime(.0001,t)
+  gain.gain.exponentialRampToValueAtTime(.088,t+.004)
+  gain.gain.exponentialRampToValueAtTime(.0001,t+.078)
+  tone.connect(gain).connect(audio.destination)
+  tone.onended=()=>{tone.disconnect();gain.disconnect()}
+  tone.start(t);tone.stop(t+.08)
+ }catch{} // Audio support is optional. Controls must remain usable.
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest?.('button:not(:disabled),summary')
+ if(!button)return
+ if(button===toggle){
+  if(enabled)ping()
+  enabled=!enabled
+  try{localStorage.bgSound=enabled?'on':'off'}catch{}
+  indicate()
+ }
+ if(enabled)ping()
+},true)
+
+// Original birdsong and procedural stereo weather. One looping source at a time.
+let climate='sun',playing=null
+const tracks=new Map()
+function makeTrack(name){
+ const rate=24000,seconds=name==='sun'?32:9,count=rate*seconds
+ const buffer=audio.createBuffer(2,count,rate)
+ const tau=Math.PI*2
+ for(let ch=0;ch<2;ch++){
+  const out=buffer.getChannelData(ch)
+  if(name==='sun'){
+   // Distant air and two original bird calls. Smooth frequency curves avoid hard clicks.
+   let breeze=0
+   for(let i=0;i<count;i++){
+    breeze=.976*breeze+.024*(Math.random()-.5)
+    out[i]=breeze*.55*(.8+.2*Math.sin(tau*i*5/count))
+   }
+   function chirp(start,duration,lo,hi,bend,level,tremolo){
+    const first=Math.round(start*rate)
+    let phase=0
+    for(let i=0;i<duration*rate;i++){
+     const t=i/rate,u=t/duration
+     const hz=lo+(hi-lo)*u+bend*Math.sin(Math.PI*u)+tremolo*Math.sin(tau*t*31)
+     phase+=tau*hz/rate
+     const envelope=Math.sin(Math.PI*u)**1.35*(1-.2*u)
+     const value=level*envelope*(Math.sin(phase)+.105*Math.sin(phase*2))
+     out[first+i]+=value
+     out[first+i+1632]+=value*.12
+    }
+   }
+   for(const [at,pitch,vol] of [[.24,1,.12],[5.8,.94,.078],[12.6,1.07,.099],[20.7,.89,.105],[28.4,1,.078]]){
+    chirp(at,.18,1480*pitch,2520*pitch,430,vol,26)
+    chirp(at+.22,.11,2160*pitch,1690*pitch,360,vol*.86,36)
+    if(pitch>.9)chirp(at+.45,.21,1750*pitch,1300*pitch,710,vol*.66,52)
+   }
+   for(const [at,n,base] of [[2.3,3,2480],[8.7,5,2050],[16.2,4,2350],[23.8,3,2180],[26.4,2,2600]]){
+    for(let j=0;j<n;j++)chirp(at+j*.16,.105,base-48*j,base-680,470,.059-j*.004,34)
+   }
+  }else{
+   const river=name==='river',soft=name==='drizzle'
+   let low=0,mid=0,prev=0
+   for(let i=0;i<count;i++){
+    const t=i/count,n=Math.random()*2-1
+    low+=.048*(n-low);mid+=.46*(n-mid)
+    const surge=.9+.14*Math.sin(tau*2*t)+.08*Math.sin(tau*5*t)
+    out[i]=surge*(river?low*1.24+mid*.14:soft?.044*(n-prev)+mid*.048:.30*mid+.13*n+.32*low)
+    prev=n
+   }
+   for(let j=0;j<(soft?175:river?570:2400);j++){
+    const at=Math.floor(Math.random()*count),hz=(river?130:soft?930:430)*(1+Math.random()*2)
+    const amp=(.3+Math.random())*(soft?.13:.085)
+    for(let n=0;n<1300;n++){
+     const t=n/rate
+     out[(at+n)%count]+=amp*Math.min(1,t*1400)*Math.exp(-105*t)*(Math.sin(tau*hz*t*(1+5*t))+.35*(Math.random()-.5))
+    }
+   }
+   for(let i=0;i<240;i++){out[i]*=i/240;out[count-1-i]*=i/240}
+  }
+ }
+ return buffer
+}
+function mix(){
+ const wanted=enabled&&!document.hidden&&audio?climate:null
+ if((playing?.name||null)===wanted)return
+ if(playing){
+  const {source,volume}=playing,t=audio.currentTime
+  volume.gain.cancelScheduledValues(t);volume.gain.setValueAtTime(volume.gain.value,t)
+  volume.gain.linearRampToValueAtTime(0,t+.12);source.stop(t+.13);playing=null
+ }
+ if(wanted){
+  if(!tracks.has(wanted))tracks.set(wanted,makeTrack(wanted))
+  const source=audio.createBufferSource(),volume=audio.createGain()
+  source.buffer=tracks.get(wanted);source.loop=true
+  volume.gain.value=0
+  volume.gain.linearRampToValueAtTime(wanted==='sun'?.32:wanted==='drizzle'?.63:.39,audio.currentTime+.35)
+  source.connect(volume).connect(audio.destination);source.start()
+  playing={name:wanted,source,volume}
+ }
+ document.body.dataset.audio=playing?.name||'off'
+}
+function ambience(name){
+ climate=name
+ try{mix()}catch{}
+}
+document.addEventListener('visibilitychange',()=>ambience(climate))
+document.addEventListener('click',()=>ambience(climate),true)
+
+// Short two-note call for the owl, independent of the weather loop.
+function hoot(){
+ if(!enabled||!audio||document.hidden)return
+ try{
+  const rate=24000,clip=audio.createBuffer(1,rate*.53,rate)
+  const data=clip.getChannelData(0)
+  for(const [at,len,hz] of [[0,.145,515],[.17,.32,396]]){
+   let phase=0
+   for(let i=0;i<rate*len;i++){
+    const u=i/(rate*len)
+    phase+=Math.PI*2*(hz+60*Math.sin(Math.PI*u)-48*u)/rate
+    data[Math.floor(at*rate)+i]=.068*Math.sin(Math.PI*u)**2*(Math.sin(phase)+.18*Math.sin(phase*2))
+   }
+  }
+  const src=audio.createBufferSource()
+  src.buffer=clip;src.connect(audio.destination);src.start()
+ }catch{}
+}
+;return {ambience,hoot}})();
+const quiz=(()=>{// Dua situasi per topik. Jawaban pertama dipindahkan sesuai kunci posisi tetap.
+const bank=[
+ ['Selokan','Di depan sekolah, bungkus makanan menutupi kisi selokan. Air menggenang walau selokan masih baru. Apa yang perlu diusulkan?','Setelah pasar tutup, daun dan plastik menumpuk di mulut saluran. Apa langkah pertama agar air bisa masuk lagi?',['Minta petugas mengangkat sampah dari kisi','Perlebar jalan di atas saluran','Ganti kisi dengan penutup rapat'],['Laporkan sumbatan agar petugas membersihkannya','Perdalam bagian hilir saja','Tutup kisi agar sampah tidak masuk lagi'],'Sampah menutup jalan masuk air. Saluran besar pun kurang berguna jika kisinya tertutup.'],
+ ['Resapan','Halaman sekolah akan direnovasi. Sebagian halaman bisa dibiarkan hijau. Desain mana yang membantu air masuk ke tanah?','Air dari atap kelas langsung mengalir ke jalan. Tersedia lahan kosong yang cocok untuk resapan. Apa yang bisa dicoba?',['Sisakan taman dan jalur berpori','Beton seluruh halaman dengan kemiringan ke jalan','Pasang keramik di bawah pohon'],['Arahkan sebagian air ke taman resapan','Percepat aliran menuju gerbang','Lapisi tanah kosong dengan semen'],'Tanah terbuka memberi air kesempatan meresap dan mengurangi limpasan ke jalan.'],
+ ['Sampah','Setiap selesai bazar, sampah dari tempat sampah yang penuh tertiup ke parit. Apa pencegahan yang tahan lama?','Saat hujan, bungkus jajanan dari kantin terbawa ke sungai. Apa yang bisa diubah dalam kebiasaan sekolah?',['Sediakan tong tertutup dan jadwal pengangkutan','Pindahkan tong ke tepi parit','Bersihkan parit hanya setelah banjir'],['Sediakan tempat sampah dan periksa setelah istirahat','Tunggu hujan berhenti untuk memikirkan sampah','Pasang jaring lalu biarkan sampah menumpuk'],'Menangani sampah dari sumbernya membantu menjaga saluran tetap terbuka.'],
+ ['Ruang tampung','Ada kolam yang menampung air saat hujan. Warga ingin menimbunnya untuk parkir. Apa yang perlu dipertimbangkan?','Lahan rendah yang biasa menampung air akan dijadikan lapangan berlapis semen. Bagaimana menjaga fungsi penampungnya?',['Pertahankan ruang tampung dan cari lokasi parkir lain','Timbun kolam lalu tinggikan jalan di sebelahnya','Sisakan kolam kecil tanpa memeriksa kapasitasnya'],['Sisakan cekungan hijau untuk menampung air','Ratakan semua tanah agar tampak kering','Buang air ke gang tetangga'],'Ruang tampung memperlambat air yang menuju daerah lain saat hujan deras.'],
+ ['Hulu dan hilir','Air sungai di kampung naik meski hujan setempat ringan. Di hulu hujan deras. Apa yang perlu diperiksa?','Permukiman di hilir sering tergenang setelah kebun di hulu berubah menjadi jalan beraspal. Usulan mana yang menangani penyebabnya?',['Aliran dari hulu dan ruang tampung sepanjang sungai','Hanya genangan di halaman sekolah','Hanya jumlah pohon di tepi jalan setempat'],['Pulihkan area resapan di hulu bersama warga','Percepat semua aliran menuju hilir','Pindahkan saluran ke kampung sebelah'],'Air dapat datang dari tempat lain. Kondisi daerah hulu ikut memengaruhi aliran ke hilir.'],
+ ['Perawatan','Sesudah musim kemarau, selokan tampak penuh daun. Kapan sebaiknya petugas memeriksanya?','Selokan baru saja dibersihkan, tetapi daun terus berguguran. Apa rencana yang paling membantu?',['Sebelum musim hujan dan secara rutin','Setelah air mencapai kelas','Hanya saat memasang kisi baru'],['Jadwalkan pemeriksaan berkala bersama petugas','Anggap selokan akan selalu bersih','Ganti semua kisi setiap kali daun jatuh'],'Pemeriksaan rutin membantu menemukan sumbatan sebelum air menumpuk.'],
+ ['Dampak bagi tetangga','Setelah tembok dibangun, halamanmu kering tetapi rumah sebelah tergenang. Apa yang perlu dilakukan?','Rencana saluran baru membuat jalan sekolah kering tetapi mengirim air ke pasar. Apa yang harus ditinjau?',['Periksa arah aliran dan cari tempat tampung bersama','Tinggikan lagi tembok di halamanmu','Nilai hasil hanya dari halamanmu'],['Periksa dampak di pasar dan tambahkan ruang tampung','Pertahankan rencana karena sekolah sudah kering','Percepat lagi aliran menuju pasar'],'Perbaikan perlu dilihat di seluruh kawasan agar genangan tidak sekadar berpindah.'],
+ ['Pohon','Lahan terbuka di dekat perpustakaan akan dijadikan tempat duduk. Apa rancangan yang juga menjaga resapan?','Pepohonan di taman tetap ada, tetapi tanah di bawahnya akan dicor rapat. Apa perubahan yang membantu air meresap?',['Pertahankan pepohonan dan tanah terbuka di sela bangku','Gunakan lantai beton penuh dan tanaman dalam pot kecil','Tutup tanah dengan lapisan plastik'],['Sisakan tanah berpori di sekitar akar','Ganti warna cat lantai','Pasang atap yang mengalirkan air ke jalan'],'Tanah di sekitar akar dapat menyerap air jika permukaannya tetap terbuka.'],
+ ['Menguji solusi','Di Pulau Hujan, kamu menambah taman lalu memilih gerimis. Genangan berkurang. Bagaimana mengecek pengaruh taman?','Temanmu membersihkan selokan sekaligus menambah hutan. Bagaimana menguji pengaruh membersihkan selokan saja?',['Bandingkan kota sebelum dan sesudah menambah taman dengan hujan yang sama','Pilih cuaca paling ringan sesudah menambah taman','Tambahkan waduk juga sebelum mencoba lagi'],['Gunakan kota dan cuaca yang sama, lalu ubah kebersihan selokan saja','Ubah juga jalur sungai','Gunakan hujan yang berbeda setiap kali'],'Jika hanya satu hal berubah, kamu bisa lebih yakin apa yang membuat hasil berbeda.'],
+ ['Gabungan tindakan','Selokan bersih, tetapi halaman luas berlapis beton masih tergenang saat hujan deras. Apa langkah berikutnya?','Kampung sudah punya taman, tetapi selokan sering tersumbat dan jalan masih tergenang. Apa rencana terbaik?',['Tambahkan area resapan dan periksa jalur keluarnya air','Terus bersihkan kisi yang sudah bersih saja','Tutup semua tanah yang tersisa dengan beton'],['Rawat taman sekaligus bersihkan dan periksa saluran','Ganti taman dengan beton agar air cepat bergerak','Biarkan selokan tertutup karena sudah ada taman'],'Resapan, tempat tampung dan saluran yang terawat saling melengkapi.']
+]
+const key='bg-prevention-43'
+let pending=null,stage=-1,items=[],before=null,pair=null
+const positions=[[1,0,2,2,1,0,1,2,0,1],[2,1,0,1,0,2,2,0,1,2]]
+function grade(stage,answers){
+ const correct=bank.map((q,i)=>answers[i]===positions[stage][i])
+ return {correct,score:correct.filter(Boolean).length}
+}
+function records(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
+function quiz(main,practice){
+ const $=id=>document.getElementById(id)
+ const paint=()=>{quiz(main,practice);main.closest("dialog")?.scrollTo(0,0)}
+ const saved=records()
+ const start='<div class="narrow"><div class="tag">Penilaian belajar · Pilihan</div><h1>Apa yang akan kamu lakukan?</h1>'
+ if(stage<0){
+  const past=saved.map((p,i)=>'<div class="row panel">Pasangan '+(i+1)+' · '+p.pre.score+' → '+p.post.score+' dari 10 <button id="erase'+i+'">Hapus</button></div>').join('')
+  const topics=saved.length?'<details><summary>Persentase benar menurut topik</summary><table><thead><tr><th>Topik</th><th>Awal</th><th>Akhir</th></tr></thead><tbody>'+bank.map(([topic],i)=>'<tr><th>'+topic+'</th>'+['pre','post'].map(k=>'<td>'+Math.round(100*saved.filter(p=>p[k].correct[i]).length/saved.length)+'%</td>').join('')+'</tr>').join('')+'</tbody></table></details>':''
+  const delta=saved.length?saved.reduce((total,p)=>total+p.post.score-p.pre.score,0)/saved.length:0
+  main.innerHTML=start+'<p>Pilih tindakan dalam 10 cerita. Hijau berarti benar, merah berarti belum tepat. Baca alasannya sebelum lanjut. Coba simulasi, lalu kembali untuk 10 cerita baru. Ikuti kedua tahap di tab yang sama tanpa memuat ulang.</p><div class="tip">Tanpa nama dan lokasi. Jawaban sementara hilang saat halaman dimuat ulang. Hanya hasil berpasangan yang kamu pilih untuk disimpan akan tetap ada di peramban ini. Untuk penelitian anak, minta izin sekolah, wali dan persetujuan anak dahulu.</div>'+
+   (pair?'<section class="card"><h2>Awal '+pair.pre.score+' → Akhir '+pair.post.score+' dari 10</h2><p>Perubahan '+(pair.post.score-pair.pre.score)+' poin.</p><h3>Mengapa pilihan ini membantu?</h3>'+(bank.map((q,i)=>'<p><b>'+(pair.post.correct[i]?'✓ ':'Tinjau · ')+q[0]+'</b><br>'+q[4][0]+'. '+q[5]+'</p>').join('')||'Semua jawaban akhir tepat.')+'<div class="row"><button id="keep" class="primary">Simpan pasangan di perangkat</button><button id="discard">Buang hasil</button></div></section>':
+   '<button class="primary" id="startTest">'+(before?'Mulai kuis akhir':'Mulai kuis awal')+'</button>'+(before?' <button id="practice">'+(practice?'Bangun kota':'Ke eksperimen')+'</button> <button id="discard">Batalkan pasangan</button>':''))+
+   '<h2 style="margin-top:25px">Rekap lokal</h2>'+(saved.length?'<p>'+saved.length+' pasangan tersimpan · Rata-rata perubahan '+delta.toLocaleString('id-ID',{maximumFractionDigits:2})+' poin. Sesi berulang mungkin berasal dari orang yang sama. Perubahan tidak membuktikan sebab akibat.</p><button id="download">Ekspor JSON</button>'+topics+past:'Belum ada hasil tersimpan.')+'<p role="status" id="msg"></p></div>'
+  if($('startTest'))$('startTest').onclick=()=>{stage=before?1:0;items=[];paint()}
+  if($('practice'))$('practice').onclick=practice||(()=>$('n0').click())
+  if($('discard'))$('discard').onclick=()=>{before=pair=null;paint()}
+  if($('keep'))$('keep').onclick=()=>{try{localStorage.setItem(key,JSON.stringify([...saved,pair]));before=pair=null;paint()}catch{$('msg').textContent='Penyimpanan lokal tidak tersedia.'}}
+  saved.forEach((p,i)=>$('erase'+i).onclick=()=>{if(confirm('Hapus pasangan ini?')){saved.splice(i,1);localStorage.setItem(key,JSON.stringify(saved));paint()}})
+  if($('download'))$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,topics:bank.map(q=>q[0]),pairs:saved},null,2)],{type:'application/json'}));a.download='hasil-belajar.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+  return
+ }
+ const i=items.length,q=bank[i],pos=positions[stage][i]
+ main.innerHTML=start+'<div class="card"><p>Kuis '+(stage?'akhir':'awal')+' · Soal '+(i+1)+' / 10</p><progress value="'+i+'" max="10"></progress><h2 id="question" tabindex="-1">'+q[1+stage]+'</h2><div class="answers">'+[0,1,2].map(j=>'<button id="opt'+j+'">'+q[3+stage][(j-pos+3)%3]+'</button>').join('')+'</div></div></div>'
+ $('question').focus()
+ function reveal(j){
+  for(let n=0;n<3;n++){
+   const button=$('opt'+n)
+   button.disabled=true
+   if(n===pos||n===j){
+    const right=n===pos
+    button.classList.add(right?'rightChoice':'wrongChoice')
+    button.setAttribute('aria-label',(right?'Benar. ':'Belum tepat. ')+button.textContent)
+    button.insertAdjacentHTML('beforeend','<strong aria-hidden="true">'+(right?'✓':'✕')+'</strong>')
+   }
+  }
+  main.querySelector('progress').value=i+1
+  main.querySelector('.answers').insertAdjacentHTML('afterend','<div role="status" id="feedback" class="'+(j===pos?'correct':'incorrect')+'"><b>'+(j===pos?'✓ Benar!':'✕ Belum tepat. Lihat pilihan hijau.')+'</b><p>'+q[5]+'</p></div><button id="continueQuiz" class="primary">'+(i===bank.length-1?'Lihat hasil':'Soal berikutnya')+' →</button>')
+  const next=$('continueQuiz')
+  next.onclick=()=>{
+   if(pending===null)return
+   items.push(pending);pending=null
+   if(items.length===bank.length){
+    const result=grade(stage,items)
+    if(stage)pair={pre:before,post:result};else before=result
+    stage=-1;items=[]
+   }
+   paint()
+  }
+  next.focus({preventScroll:true})
+  next.scrollIntoView({block:'nearest'})
+ }
+ for(let j=0;j<3;j++)$('opt'+j).onclick=()=>{
+  if(pending!==null)return
+  pending=j;reveal(j)
+ }
+ if(pending!==null)reveal(pending)
+}
+;return quiz})();
+
+
+
+
+
+
+
+
+const $=id=>document.getElementById(id),canvas=$('world'),modal=$('modal')
+const icons={
+ done:'M4 12l5 5L20 6',
+ bin:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7',
+ sparkle:'M10 3l2.7 7.3L20 13l-7.3 2.7L10 23l-2.7-7.3L0 13l7.3-2.7zM19 2v6M16 5h6',
+ quiz:'M8 4H5v17h14V4h-3M9 3h6v4H9zM8 13l3 3 5-6',book:'M12 6Q8 2 2 5v15q5-3 10 0 5-3 10 0V5q-6-3-10 1v14',
+ build:'M3 8 12 3l9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',
+ go:'M9 5l7 7-7 7',close:'M6 6l12 12M18 6 6 18',undo:'M4 9h10a6 6 0 0 1 0 12h-3M9 4 4 9l5 5',
+ erase:'M3 14 14 3l7 7-11 11H9zM7 10l7 7M10 21h11',
+ left:'M4 5v6h6M5 10a8 8 0 1 1 2 8',right:'M20 5v6h-6M19 10a8 8 0 1 0-2 8',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+ rain:'M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 4 4 0 0 1 1 8M9 13l-2 5m6-4-2 6m6-4-2 5',
+ river:'M2 6q3-3 6 0t6 0t7 0M2 12q3-3 6 0t6 0t7 0M2 18q3-3 6 0t6 0t7 0',
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M12 7a5 5 0 1 0 .01 0',
+ move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',
+ plan:'M3 3h18v18H3zM12 3v18M3 12h18',help:'M12 2a10 10 0 1 0 .01 0M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.3'
+}
+const svg=name=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>'
+const b=(id,label,icon,cl='')=>'<button id="'+id+'" class="'+cl+'">'+(icon?svg(icon):'')+label+'</button>'
+const tool=(id,label,icon,cl='')=>'<button id="'+id+'" class="'+cl+'" title="'+label+'" aria-label="'+label+'">'+svg(icon)+'</button>'
+const on=(id,fn)=>{if($(id))$(id).onclick=fn}
+const choice=(id,title,text,icon)=>b(id,'<span>'+title+'<small>'+text+'</small></span>',icon,'choice')
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+let page='home',map=template(),pieces='house',group=0,history=[],focus=-1,guide=0,storm,paused=false,dirty=true,zoom=1,pan=[0,0],moving=null,previous=null,toastId,slots=[],slot=0,tutorial=false
+const cam={turn:0,angle:.62,tilt:.67,flat:false}
+let panMode=false,selection=-1,angles={}
+const oriented=k=>tutorial?k:turned(k,angles[k]||0)
+const selectedPiece=()=>oriented(pieces)
+try{
+ const current=JSON.parse(localStorage.bgIslands45||'[]'),legacy=JSON.parse(localStorage.bgIslands42||'[]'),prior=JSON.parse(localStorage.bgIslands41||'[]'),old=JSON.parse(localStorage.bgIslands4||'[]')
+ slots=[0,1,2].map(i=>expand(current?.[i])??expand(legacy?.[i])??expand(prior?.[i]??old?.[i])?.map(k=>k==='drain'?'clear':k))
+}catch{slots=[]}
+function save(){
+ if(tutorial)return
+ slots[slot]=map.slice()
+ try{localStorage.bgIslands45=JSON.stringify(slots);$('status').textContent='Pulau '+(slot+1)+' • Tersimpan otomatis'}catch{$('status').textContent='Penyimpanan gagal';say('Pulau ini hanya ada selama halaman terbuka.')}
+}
+function say(s){$('toast').textContent=s;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').textContent='',3200)}
+function pop(title,html,goBack=()=>modal.close()){
+ deselect()
+ say('')
+ modal.innerHTML=b('dialogBack','← Kembali')+tool('x','Tutup','close','close')+'<h2 id="title">'+title+'</h2>'+html
+ on('dialogBack',goBack);on('x',()=>modal.close());if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+modal.onclose=()=>{
+ dirty=true
+ if(page==='rain'&&!modal.open&&storm.t<60){
+  last=performance.now()
+  if(!paused)ambience(['drizzle','heavy','river'][storm.event])
+ }
+}
+function resetCam(){zoom=1;pan=[0,0];cam.turn=0;cam.flat=false;panMode=false;dirty=true}
+function preview(){
+ if(page!=='edit')return
+ if(suggestion)return {index:suggestion.i,key:suggestion.k,ok:true,all:suggestion.k==='clear'}
+ if(guide){
+  const step=practiceSteps[guide]
+  return step.k?{index:step.i,key:step.k,ok:true,all:step.k==='clear'}:undefined
+ }
+ if(selection>=0&&!moving?.dragged)return {index:selection,key:map[selection],ok:true,selected:true}
+ if(focus<0||panMode)return
+ if(!moving&&pieces!=='erase'&&canTurn(pieceAt(map,focus))){
+  return {index:rootAt(map,focus),key:pieceAt(map,focus),ok:true,selected:true}
+ }
+ if(pieces==='erase'&&moving?.kind!=='piece')return {index:rootAt(map,focus),key:pieceAt(map,focus),ok:true}
+ const from=moving?.dragged&&moving.kind==='map'&&map[moving.i]!=='grass'?moving.i:-1
+ const key=moving?.kind==='piece'?oriented(moving.k):from>=0?pieceAt(map,from):selectedPiece()
+ const index=destination(focus,from)
+ return {index:index<0?focus:index,key,ok:from>=0?!!edit(map,index,key,from):!!cells(index,key).length}
+}
+// Preserve the cell grabbed inside a large object when moving it.
+function destination(i,from){
+ if(i<0||from<0)return i
+ const r=rootAt(map,from)
+ return i%N<from%N-r%N||i<from-r?-1:i-(from-r)
+}
+function render(){
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
+ const ratio=Math.min(1.65,window.devicePixelRatio||1.25,1540/w)
+ if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+ }
+ const plan=cam.flat||!supports3D()
+ cam.angle=(plan?0:.62)+cam.turn*Math.PI/2
+ cam.tilt=plan?Math.PI/2:.67
+ canvas.dataset.turn=cam.turn*90
+ const U=Math.min(w/(plan?N+1:N*1.48),h/(plan?N+1:N*.98))*ratio*zoom
+ Object.assign(cam,{zoom:U,x:canvas.width/2+pan[0]*ratio,y:canvas.height/2+pan[1]*ratio})
+ draw(canvas,cam,map,focus,storm,page==='home',reduced?0:performance.now()/1000,page==='rain'&&!paused&&!reduced&&storm?.t<60,preview())
+ positionActions()
+ dirty=false
+}
+new ResizeObserver(()=>dirty=true).observe(canvas)
+function journey(index){
+ resetSuggestion();ambience('sun');modal.close();say('')
+ page='journey';guide=0;tutorial=false;storm=null;focus=-1;moving=null
+ document.body.className='journey'
+ $('status').textContent='';$('top').innerHTML=''
+ route({ui:$('ui'),open:()=>story(0),finish:()=>{home();choose()}},index)
+}
+function home(){
+ canvas.style.cursor='';deselect()
+ resetSuggestion();ambience('sun')
+ modal.close();say('');page='home';guide=0;tutorial=false;storm=null;focus=-1;moving=null;map=template();resetCam()
+ document.body.className='home'
+ $('status').textContent=''
+ $('top').innerHTML=''
+ $('ui').innerHTML='<div id="intro"><span class="tag">PETUALANGAN AIR</span><h1>Pulau <span>Hujan</span></h1><p>Bangun kota impianmu. Saat hujan turun, ke mana airnya pergi?</p><div id="playmenu">'+b('learn','Belajar main'+svg('go'),'book','yellow')+b('build','Bangun kota'+svg('go'),'build')+b('quiz','Kuis'+svg('go'),'quiz')+'</div></div><div class="homenote">Simulasi belajar • Bukan prakiraan cuaca</div>'
+ on('learn',()=>journey());on('build',choose)
+ on('quiz',()=>{
+  pop('Kuis','<section id="exam"></section>')
+  quiz($('exam'),choose)
+ })
+}
+on('home',()=>tutorial?confirmAction('Keluar dari latihan?','Kota latihan akan dimulai lagi dari awal.',home):home())
+on('back',()=>page==='rain'?back():tutorial?confirmAction('Kembali ke jalur?','Latihan ini akan dimulai lagi dari awal.',()=>journey(0)):home())
+function confirmAction(title,desc,fn){
+ pop(title,'<p>'+desc+'</p><div class="row">'+b('cancel','Batal')+b('yes','Ya, lanjut',null,'yellow')+'</div>')
+ on('yes',()=>{modal.close();fn()});on('cancel',()=>modal.close())
+}
+function choose(){
+ pop('Pilih pulaumu','<p>Buat tiga dunia yang berbeda. Kotamu tersimpan di peramban ini.</p>'+[0,1,2].map(j=>choice('slot'+j,'Pulau '+(j+1),slots[j]?'Lanjutkan kotamu':'Mulai kota baru',slots[j]?'build':'plus')).join(''))
+ for(let j=0;j<3;j++)on('slot'+j,()=>{slot=j;if(slots[j])enter(slots[j].slice());else land()})
+}
+function land(){
+ pop('Mulai dari mana?',choice('empty','Tanah kosong','Semua petak bebas kamu isi.','plan')+choice('village','Kampung kecil','Ubah rumah, sekolah dan sungai.','build'))
+ on('dialogBack',()=>page==='home'?choose():modal.close())
+ on('empty',()=>enter(template('blank')));on('village',()=>enter(template()))
+}
+let guess=0,lessonStart=0
+function story(n){
+ const slides=[
+ ['Halo, aku Bubu!','Aku setetes air hujan. Saat jatuh di tanah, aku bisa meresap. Kalau jatuh di beton, aku mengalir ke tempat yang lebih rendah.'],
+ ['Kapan terjadi banjir?','Kalau air datang lebih cepat daripada air yang meresap atau keluar, air akan menumpuk. Sungai yang terlalu penuh juga bisa meluap ke daratan.'],
+ ['Bantu kotaku, yuk!','Pohon membantu air masuk ke tanah. Selokan mengalirkan air yang tersisa, asalkan kisinya tidak tertutup sampah. Yuk, uji keduanya dan tambahkan taman!']
+ ]
+ pop(slides[n][0],'<div id="story"><svg class="mascot" viewBox="0 0 360 130" aria-hidden="true"><path fill="#fff" d="M30 53a14 14 0 0 1 8-27 21 21 0 0 1 39 5 12 12 0 0 1 3 22Z"/><path d="M0 98Q90 72 180 97T360 87V130H0" fill="#91d356"/><path d="M0 123Q130 83 224 115T360 106V130H0" fill="#39bdec"/><path fill="#1399ed" stroke="#fff" stroke-width="4" d="M180 8 Q141 56 141 74a39 38 0 0 0 78 0Q219 56 180 8Z"/><path d="M162 50l10-14" stroke="#aaf5ff" stroke-width="7" stroke-linecap="round"/><g fill="#14304c"><ellipse cx="166" cy="71" ry="6" rx="4"/><ellipse cx="194" cy="71" ry="6" rx="4"/></g><path d="M172 83q8 10 16 0" stroke="#113a62" stroke-width="4" fill="none" stroke-linecap="round"/><path fill="#ffedac" d="M270 70h44v32h-44z"/><path fill="#fc6938" d="M260 71l32-29 32 29Z"/><path fill="#126aa3" d="M287 82h11v20h-11z"/></svg><p>'+slides[n][1]+'</p></div><div class="row"><span>'+(n+1)+' / 3</span>'+b('next',n===2?'Ayo coba!':'Lanjut','go','yellow')+'</div>')
+ if(n)on('dialogBack',()=>story(n-1))
+ on('next',()=>{
+  if(n<2)return story(n+1)
+  pop('Tebak dulu, yuk!','<p>Setelah menanam pohon, membersihkan selokan dan membuat taman, bagaimana luas wilayah yang tergenang saat hujan yang sama?</p>'+['Lebih sedikit','Sama saja','Lebih banyak'].map((v,i)=>choice('guess'+i,v,'','go')).join(''))
+  on('dialogBack',()=>story(2))
+  for(let i=0;i<3;i++)on('guess'+i,()=>{guess=i;enter(template('tour'),true)})
+ })
+}
+function enter(a,t=false){
+ modal.close();map=a;tutorial=t;angles={};selection=-1;guide=t?1:0;previous=null;history=[];focus=-1;pieces='house';group=0;resetCam();if(t)return setLesson(1);editor();save()
+}
+const practiceSteps={
+ 1:{k:'drain',i:target,text:'Pasang selokan di petak kuning. Perhatikan sampah yang menutup jalur masuk air.'},
+ 2:{text:'Biarkan selokan tersumbat dulu. Tekan “Turunkan hujan” untuk melihat kondisi awal.'},
+ 3:{k:'tree',i:target-1,text:'Tanam pohon di petak kuning. Tanah di sekitar akar membantu air meresap.'},
+ 4:{text:'Ulangi hujan yang sama. Perhatikan angka air meresap meski selokan masih tersumbat.'},
+ 5:{k:'clear',i:target,text:'Bersihkan semua selokan sekaligus. Sampah yang menutup kisi menghalangi aliran keluar.'},
+ 6:{text:'Turunkan hujan lagi. Sekarang perhatikan air yang keluar melalui selokan bersih.'},
+ 7:{k:'garden',i:target+N,text:'Pasang taman di area kuning. Tanah cekung menahan air agar sempat meresap.'},
+ 8:{text:'Uji ketiganya bersama. Apakah pohon, selokan bersih dan taman bisa mengatasi semua genangan?'}
+}
+function setLesson(n){
+ guide=n
+ const step=practiceSteps[n]
+ resetCam();zoom=step.k==='clear'?1:step.k?2.1:1
+ focus=step.i??-1
+ pieces=step.k==='clear'?'drain':step.k||'house'
+ group=items[pieces][1]
+ editor()
+}
+function guideText(){
+ if(!guide)return ''
+ const {k,text}=practiceSteps[guide]
+ return '<div class="panel" id="guide"><span>'+guide+'/8</span><div>'+text+'</div>'+
+ (k?b('lessonAction',k==='clear'?'Bersihkan':k==='tree'?'Tanam':'Pasang',null,'yellow'):'')+'</div>'
+}
+function lessonReport(result,old){
+ if(guide===2)return 'Selokan sudah dipasang, tetapi sampah menutup kisinya. Air belum bisa keluar lewat sana. Sekarang coba ganti satu petak beton dengan pohon.'
+ if(guide===4)return 'Tanah di sekitar akar menyerap air. Rata-rata air yang meresap naik dari '+num(old.absorbed/C)+' menjadi '+num(result.absorbed/C)+' mm. Satu pohon membantu, tetapi air masih bisa menggenang. Bagaimana jika semua selokan dibersihkan?'
+ if(guide===6)return 'Kisi yang terbuka memberi sisa air jalan keluar. Rata-rata air yang keluar dari pulau naik dari '+num(old.exit/C)+' menjadi '+num(result.exit/C)+' mm. Selokan melengkapi pohon saat tanah tidak sanggup menyerap semua air.'
+ const answer=result.wet<lessonStart?0:result.wet===lessonStart?1:2
+ return 'Tebakanmu '+['lebih sedikit','sama saja','lebih banyak'][guess]+'. '+(guess===answer?'Tepat! ':'Coba lihat perubahannya. ')+'Luas kota yang tergenang berubah dari '+coverage(lessonStart)+' menjadi '+coverage(result.wet)+'. Pohon membantu air meresap dan selokan bersih memberi air jalan keluar. Setelah taman ditambah, resapan rata-rata naik dari '+num(old.absorbed/C)+' menjadi '+num(result.absorbed/C)+' mm. Air bisa lebih dangkal meski luas genangan tetap sama.'
+}
+function controls(edit){
+ return '<div id="tools">'+(edit?tool('undo','Urungkan','undo')+tool('erase','Hapus benda','erase',pieces==='erase'?'chosen':''):'')+tool('left','Putar kamera 90° ke kiri','left')+tool('right','Putar kamera 90° ke kanan','right')+tool('minus','Perkecil','minus')+tool('plus','Perbesar','plus')+(edit?tool('pan','Geser kamera','move',panMode?'chosen':''):'')+tool('plan','Peta dari atas atau 3D','plan')+(edit?b('run','Turunkan hujan','rain','yellow'):b('return','Bangun lagi','build','yellow'))+'</div>'
+}
+function wireCam(){
+ on('left',()=>rotate(-1));on('right',()=>rotate(1));on('plus',()=>scale(.16));on('minus',()=>scale(1/1.16-1))
+ on('plan',()=>{cam.flat=!cam.flat;pan=[0,0];zoom=1;dirty=true})
+ on('pan',()=>{deselect();panMode=!panMode;$('pan').classList.toggle('chosen',panMode);dirty=true})
+ on('return',back)
+}
+function rotate(dir){
+ cam.turn=(cam.turn+dir+4)%4
+ // Rotate the camera offset around the same world point when zoomed in.
+ const aspect=cam.flat||!supports3D()?1:Math.sin(.67)
+ pan=[-dir*pan[1]/aspect,dir*pan[0]*aspect]
+ dirty=true
+}
+function scale(q){zoom=Math.max(.65,Math.min(5,zoom*(1+q)));if(zoom<=1)pan=[0,0];dirty=true}
+function deselect(){
+ if(selection<0)return
+ selection=-1
+ if($('actions'))$('actions').hidden=true
+ focus=-1;dirty=true
+ rotationControls()
+}
+function selectAt(i){
+ if(tutorial||pieces==='erase'||!canTurn(pieceAt(map,i)))return false
+ selection=rootAt(map,i)
+ dirty=true;focus=-1;say('')
+ rotationControls()
+ return true
+}
+// Reserve space for both orientations so repeated clicks stay on the same button.
+function positionActions(){
+ const bar=$('actions')
+ if(!bar)return
+ bar.hidden=selection<0||!!moving?.dragged
+ if(bar.hidden)return
+ const key=map[selection],r=canvas.getBoundingClientRect()
+ const zone=[...cells(selection,key),...cells(selection,turned(key))]
+ const points=zone.map(i=>project(cam,i))
+ const xs=points.map(p=>p[0]*r.width/canvas.width),ys=points.map(p=>p[1]*r.height/canvas.height)
+ const padding=cam.zoom*r.width/canvas.width*.75+9
+ const left=Math.min(...xs)-padding,right=Math.max(...xs)+padding
+ const top=Math.min(...ys)-padding,bottom=Math.max(...ys)+padding
+ if(left>r.width||right<0||top>r.height||bottom<0){deselect();return}
+ const w=bar.offsetWidth,h=bar.offsetHeight
+ let x=right,y=(top+bottom-h)/2
+ if(x+w>r.width-7){
+  if(left-w>20)x=left-w
+  else{
+   x=(left+right-w)/2
+   y=bottom+h<r.height-8?bottom:top-h
+  }
+ }
+ bar.style.left=Math.round(r.left+Math.max(7,Math.min(x,r.width-w-7)))+'px'
+ bar.style.top=Math.round(r.top+Math.max(7,Math.min(y,r.height-h-7)))+'px'
+}
+function rotateExisting(i){
+ const key=pieceAt(map,i)
+ if(!canTurn(key))return
+ const next=turnInPlace(map,i)
+ if(!next)return say('Ruang kurang. Geser benda ke tempat kosong dulu.')
+ history.push(map);if(history.length>150)history.shift()
+ map=next;changed();rotationControls()
+ say('')
+}
+function rotationControls(){
+ if(!$('rotatePiece'))return
+ $('rotatePiece').disabled=!canTurn(pieces)||selection>=0
+ $('rotatePiece').title='Putar benda pilihan 90° (R)'
+ $('rotatePiece').setAttribute('aria-keyshortcuts','R')
+ const active=selection>=0
+ $('pieces').classList.toggle('selecting',active)
+ if(active){
+  const k=map[selection],name=items[keyAt(map,selection)][0]
+  $('selectionName').textContent=name+' · '+size(k).join(' × ')+' · '+quarter(k)*90+'°'
+  $('hint').textContent='Seret untuk memindahkan. Klik ✓ atau tekan Esc untuk selesai.'
+ }else if(pieces!=='erase'){
+  $('hint').textContent='Klik bangunan untuk memutarnya. '+items[pieces][4]
+ }
+}
+window.addEventListener('keydown',e=>{
+ if(page!=='edit'||tutorial||modal.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='Escape'&&selection>=0){deselect();canvas.focus();return}
+ if(e.key.toLowerCase()!=='r'||(moving&&moving.kind!=='piece'))return
+ if(selection>=0&&!moving){e.preventDefault();rotateExisting(selection);return}
+ if(moving)pieces=moving.k
+ if(!canTurn(pieces))return
+ e.preventDefault();rotateSelection()
+})
+function rotateSelection(){
+ angles[pieces]=((angles[pieces]||0)+1)%4
+ markPiece()
+ const k=selectedPiece(),img=$('p-'+pieces).querySelector('img')
+ img.src=thumb(k)
+ $('p-'+pieces).querySelector('small').textContent=size(k).join(' × ')
+ if(moving&&$('ghost').querySelector('img'))$('ghost').querySelector('img').src=img.src
+ say(items[pieces][0]+' · '+angles[pieces]*90+'° · '+size(k).join(' × '))
+}
+function editor(){
+ canvas.style.cursor='';selection=-1
+ resetSuggestion();ambience('sun')
+ page='edit';storm=null;dirty=true;paused=false;moving=null
+ document.body.className=guide?'guided':''
+ $('status').textContent=tutorial?'Kota latihan':'Pulau '+(slot+1)
+ $('top').innerHTML=(tutorial?'':b('advisor',owl()+'Tanya Ruru')+b('trash','','bin'))+tool('tips','Cara bermain','help')+b('new','Ulang','undo')
+ $('ui').innerHTML='<aside id="tray" class="panel"><div class="row"><h2>Kotak benda</h2><span class="gridSize">25 × 25</span></div>'+(tutorial?'':'<div id="rotateRow">'+b('rotatePiece','Putar benda <kbd>R</kbd>','right')+'</div>')+'<div id="tabs"></div><div id="pieces"></div><div id="hint"></div></aside>'+guideText()+controls(true)
+ wireCam();palette();updateTrash()
+ on('rotatePiece',rotateSelection)
+ if(!tutorial){
+  $('ui').insertAdjacentHTML('beforeend','<div hidden id="actions" role="group" aria-label="Ubah benda"><div id="selectionName" aria-live="polite"></div><div>'+b('turnPlaced','Putar <kbd>R</kbd>','right','yellow')+tool('finishTurn','Selesai (Esc)','done')+'</div></div>')
+  $('turnPlaced').setAttribute('aria-keyshortcuts','R')
+  $('finishTurn').setAttribute('aria-keyshortcuts','Escape')
+  on('turnPlaced',()=>rotateExisting(selection))
+  on('finishTurn',()=>{deselect();canvas.focus()})
+ }
+ on('advisor',advisorMenu)
+ on('trash',cleanAll)
+ on('lessonAction',()=>{const step=practiceSteps[guide];if(step.k==='clear')cleanAll();else place(step.i,step.k)})
+ if(guide&&practiceSteps[guide].k)$('p-'+pieces)?.scrollIntoView({block:'nearest',inline:'nearest'})
+ on('tips',()=>pop('Cara membangun','<p>Seret benda ke petak atau ketuk benda lalu ketuk petak. Ukuran menunjukkan lebar × panjang dalam petak. Bingkai merah berarti tidak muat. Benda baru menggantikan seluruh benda yang disentuh. Seret benda ke tempat kosong atau tukar dengan benda berukuran sama.</p><p>Pilih benda lalu tekan <b>Putar benda</b> atau tombol R untuk memutarnya 90°. Klik bangunan di peta untuk memilihnya. Tekan <b>Putar</b> atau <b>R</b> berulang kali. Klik ✓, petak kosong atau tekan Esc untuk selesai. Setiap putaran langsung tersimpan. Gunakan Urungkan untuk membatalkannya.</p><p>Pakai penghapus untuk mengembalikan rumput. Panah melingkar memutar kamera 90°. Aktifkan panah empat arah untuk menggeser kamera. Tekan ikon kotak untuk melihat dari atas.</p><p>Gunakan roda tetikus untuk memperbesar. Geser dengan tombol kanan. Panah papan ketik memilih petak, Enter memasang dan Delete menghapus.</p><p>Setelah membangun, pilih hujan. Ubah kotamu, lalu coba cuaca yang sama lagi!</p>'))
+ on('new',()=>confirmAction('Mulai dari awal?','Isi pulau ini akan diganti.',()=>tutorial?enter(template('tour'),true):land()))
+ on('run',()=>guide?(guide%2?say(practiceSteps[guide].text):run(1)):weather())
+ on('undo',()=>{if(history.length){
+  deselect();say('');map=history.pop()
+  if(guide)setLesson(guide-1)
+  changed()
+ }})
+ on('erase',()=>{pieces='erase';palette()})
+ $('undo').disabled=!history.length||guide%2===1
+}
+function palette(){
+ $('tabs').innerHTML=['Kota','Alam','Air'].map((v,i)=>b('g'+i,v,null,group===i?'chosen':'')).join('')
+ for(let j=0;j<3;j++)on('g'+j,()=>{group=j;pieces=Object.keys(items).find(k=>items[k][1]===j);palette()})
+ const keys=Object.keys(items).filter(k=>items[k][1]===group)
+ $('pieces').innerHTML=keys.map(k=>b('p-'+k,'<img draggable="false" alt="" src="'+thumb(oriented(k))+'">'+items[k][0]+'<small>'+size(oriented(k)).join(' × ')+'</small>',null,'piece '+(pieces===k?'chosen':''))).join('')
+ for(const k of keys){
+  const el=$('p-'+k)
+  el.setAttribute('aria-pressed',pieces===k)
+  el.onpointerdown=e=>{if(e.button!==0)return;moving={kind:'piece',id:e.pointerId,k,x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId)}
+  el.onclick=()=>{pieces=k;markPiece()}
+ }
+ markPiece()
+}
+function markPiece(){
+ deselect()
+ resetSuggestion()
+ panMode=false;$('pan').classList.remove('chosen');dirty=true
+ for(const el of document.querySelectorAll('.piece')){
+  const active=el.id==='p-'+pieces;el.classList.toggle('chosen',active);el.setAttribute('aria-pressed',active)
+ }
+ $('erase').classList.toggle('chosen',pieces==='erase')
+ $('hint').textContent=guide&&pieces==='drain'?'Kisi tertutup sampah menahan aliran. Ikuti petunjuk kuning di atas.':pieces==='erase'?'Ketuk petak untuk menghapus benda.':'Seret atau ketuk. '+items[pieces][4]
+ rotationControls()
+}
+function changed(){resetSuggestion();updateTrash();dirty=true;$('undo').disabled=!history.length||guide%2===1;save()}
+function place(i,k,from=-1){
+ if(i<0||page!=='edit')return
+ if(guide){
+  const step=practiceSteps[guide]
+  if(!step.k||from>=0)return say(step.text)
+  if(step.k==='clear')return map[i]==='drain'?cleanAll():say(step.text)
+  if(!cells(step.i,step.k).includes(i)||k!==step.k)return say(step.text)
+  i=step.i
+ }
+ if(from<0&&!guide&&map[i]==='clear'&&k==='drain')return say('Selokan ini sudah bersih. Coba turunkan hujan!')
+ if(from<0&&!guide&&map[i]==='drain'&&k!=='clear'&&k!=='erase'&&k!=='grass')return cleanAll()
+ const dest=destination(i,from)
+ const next=edit(map,dest,k,from)
+ if(!next)return say(cells(dest,k).length?'Pilih tempat kosong atau benda berukuran sama.':'Tidak muat. Pilih petak lebih ke tengah.')
+ if(next.every((v,j)=>v===map[j]))return
+ history.push(map);if(history.length>150)history.shift()
+ map=next
+ if(k==='drain'&&from<0&&!guide)say('Selokan tersumbat! Ketuk tombol sampah untuk membersihkan semuanya.')
+ if(guide)setLesson(guide+1)
+ changed()
+}
+
+let suggestion=null,adviceJob=0
+const locationOf=i=>'baris '+(1+Math.floor(i/N))+', kolom '+(i%N+1)
+function resetSuggestion(){
+ suggestion=null
+ $('recommendation')?.remove()
+ dirty=true
+}
+function updateTrash(){
+ const el=$('trash')
+ if(!el)return
+ const total=map.filter(k=>k==='drain').length
+ el.hidden=!total
+ el.innerHTML=svg('bin')+'<span class="cleanLabel">Bersihkan semua</span><span class="count">'+total+'</span>'
+ el.title='Bersihkan semua selokan tersumbat ('+total+')'
+ el.setAttribute('aria-label',el.title)
+}
+function cleanAll(){
+ if(page!=='edit'||guide&&guide!==5)return
+ const count=map.filter(k=>k==='drain').length
+ if(!count)return
+ history.push(map);if(history.length>150)history.shift()
+ map=clearDrains(map)
+ if(guide)setLesson(6)
+ changed()
+ say(count+' selokan sudah bersih! Kini air bisa keluar lewat kisi.')
+}
+function owlPop(line,html,back){
+ pop('Tanya Ruru',dialogue(line)+html,back)
+ speak(modal)
+}
+function advisorMenu(){
+ deselect()
+ resetSuggestion()
+ hoot()
+ owlPop('Huu-huu! Aku Ruru. Dari dahan ini aku bisa melihat seluruh kotamu. Mau kita periksa aliran air saat cuaca apa?',
+ storms.map(([name,,,desc],j)=>choice('advice'+j,name,desc,['sun','rain','river'][j])).join('')+
+ '<details><summary>Bagaimana AI memilih?</summary><p class="note">AI belajar dari 96 kota simulasi. Ia memilih lokasi untuk taman, hutan, pohon, sumur resapan atau membersihkan selokan. Permainan menguji ulang hingga empat lokasi tiap jenis. Bangunan diutamakan. Hasil hanya berlaku di permainan dan belum tentu pilihan terbaik di seluruh peta.</p></details>')
+ for(let j=0;j<3;j++)on('advice'+j,()=>recommend(j))
+}
+function rainGuide(){
+ hoot()
+ if(storm.t<60)ambience(null)
+ recommend(storm.event)
+}
+async function recommend(event){
+ const inRain=page==='rain'
+ const leave=inRain?()=>modal.close():advisorMenu
+ const job=++adviceJob,snapshot=map
+ owlPop('Sebentar, ya… Aku sedang memeriksa kotamu.','<progress id="thinking"></progress>',leave)
+ const active=()=>job===adviceJob&&modal.open&&!!$('thinking')&&snapshot===map
+ await new Promise(resolve=>setTimeout(resolve,35))
+ if(!active())return
+ const result=await advise(map,event,learner,active)
+ if(!active()||!result)return
+ const {base,options}=result
+ const info='<p>'+storms[event][0]+' · Setelah satu jam, <b>'+coverage(base.wet)+' wilayah kota</b> tergenang dan <b>'+base.homes+' bangunan</b> terdampak.</p>'
+ const rows=options.map(({i,k,after},j)=>{
+  const caption=k==='clear'?'Bersihkan semua selokan':k==='well'?'Tambahkan sumur resapan':'Tambahkan '+items[k][0].toLowerCase()
+  const effect=after.wet===base.wet&&after.homes===base.homes?'Jumlah tetap, tetapi air di atas ambang genangan berkurang.':coverage(after.wet)+' wilayah kota tergenang · '+after.homes+' bangunan terdampak'
+  return '<button class="choice option" id="option'+j+'"><img alt="" src="'+thumb(k)+'"><span>'+caption+'<small>'+(k==='clear'?map.filter(k=>k==='drain').length+' selokan tersumbat':locationOf(i))+'</small><small class="gain">'+effect+'</small></span>'+svg('go')+'</button>'
+ }).join('')
+ const first=options[0]
+ const line=first?({clear:'Huu! Aku melihat sampah di kisi. Bagaimana kalau kita bersihkan semua selokan supaya air punya jalan keluar?',garden:'Ada ruang untuk taman! Cekungan kecil bisa menahan air sambil menunggu air meresap.',tree:'Aku menemukan tempat untuk pohon baru. Akar membantu air meresap. Boleh aku bertengger di sana nanti?',well:'Bagaimana kalau kita coba sumur resapan? Aku sudah menandai tempat yang bisa membantu air masuk ke tanah.',forest:'Hutan kecil bisa membantu tanah menyerap lebih banyak air. Mungkin teman-temanku juga akan mampir!'})[first.k]:base.wet?'Hmm… Aku belum menemukan perbaikan yang cocok. Mari periksa ruang kosong dan jalur air.':'Huu, kotamu kering di akhir uji ini! Mau mencoba cuaca lain?'
+ owlPop(line,info+(rows?'<p class="note">'+(inRain?'Pilih saran untuk mengakhiri hujan dan melihat lokasinya. Tutup untuk kembali.':'Pilih satu untuk melihat lokasinya. Aku menguji tiap saran secara terpisah.')+'</p>'+rows:
+ '<p>'+(base.wet?'Belum ada perubahan yang membantu dari pilihan yang diuji. Coba sediakan ruang hijau atau periksa jalur air.':'Tidak ada petak tergenang pada akhir uji. Coba cuaca lain sebelum mengubah kota.')+'</p>')+
+ '<p class="note">Hasil simulasi permainan. Banjir masih bisa terjadi.</p>',leave)
+ options.forEach((a,j)=>on('option'+j,()=>{if(inRain)editor();showSite(a,event)}))
+}
+function showSite(a,event){
+ modal.close()
+ resetSuggestion()
+ const {i,k}=a
+ panMode=false;$('pan').classList.remove('chosen')
+ const [w,h]=size(k)
+ zoom=k==='clear'?1:2.15;pan=[0,0];render()
+ const [u,v]=project(cam,i),[x,y]=project(cam,i+(h-1)*N+w-1)
+ pan=k==='clear'?[0,0]:[(canvas.width-u-x)*canvas.clientWidth/canvas.width/2,(canvas.height-v-y)*canvas.clientHeight/canvas.height/2]
+ suggestion=a;dirty=true;say('')
+ const why={clear:'Sampah menutup kisi. Bersihkan agar air bisa keluar.',garden:'Taman cekung menahan air dan memberi waktu untuk meresap.',tree:'Tanah di sekitar akar membantu air meresap.',forest:'Tanah hutan menyerap air di banyak petak.',well:'Sumur resapan membantu air masuk ke tanah di sini.'}
+ $('ui').insertAdjacentHTML('beforeend','<div id="recommendation" class="panel">'+owl()+'<div><b>'+(k==='clear'?'Semua selokan':items[k][0])+(event===null?' tersumbat':' · '+storms[event][0])+'</b><small>'+why[k]+'</small></div>'+b('accept',k==='clear'?'Bersihkan':'Pasang',null,'yellow')+tool('cancelAI','Tutup saran','close')+'</div>')
+ on('accept',()=>{
+  resetSuggestion()
+  if(k==='clear')cleanAll()
+  else{place(i,k);say('Coba '+storms[event][0].toLowerCase()+' untuk melihat hasilnya.')}
+ })
+ on('cancelAI',resetSuggestion)
+}
+
+function weather(){
+ pop('Pilih cuaca',storms.map(([name,r,u,desc],j)=>choice('w'+j,name,desc,['sun','rain','river'][j])).join('')+'<p class="note">Satu jam di pulau berlangsung sekitar 18 detik. Ini permainan belajar, bukan ramalan banjir.</p>')
+ for(let j=0;j<3;j++)on('w'+j,()=>run(j))
+}
+let last=0
+function run(event){
+ canvas.style.cursor=''
+ say('');resetSuggestion();ambience(['drizzle','heavy','river'][event])
+ modal.close();page='rain';focus=-1;paused=false;dirty=true;storm=start(map,event);last=performance.now()
+ document.body.className='raining';$('status').textContent='Simulasi • 1 jam';$('top').innerHTML=(guide?'':b('advisor',owl()+'Tanya Ruru'))+b('pause','Jeda')+b('skip','Lihat hasil')
+ $('ui').innerHTML='<aside class="panel" id="tray"><h2>'+storms[event][0]+'</h2><progress id="clock" max="60"></progress><div id="stats"></div><div id="soilStatus" hidden><div>Daya serap tanah <b id="soilPct"></b></div><div class="soilBar"><i></i></div></div><p class="note wetNote">Biru tua menandai genangan di darat.</p></aside>'+controls(false)
+ on('advisor',rainGuide)
+ on('pause',()=>{paused=!paused;ambience(paused?null:['drizzle','heavy','river'][event]);last=performance.now();$('pause').textContent=paused?'Lanjut':'Jeda';dirty=true})
+ on('skip',()=>{while(storm.t<60)storm.step();update()})
+ wireCam();update()
+}
+const num=n=>n.toLocaleString('id-ID',{maximumFractionDigits:1})
+// Plot the measured state of this run. The chart uses the same capacities as the solver.
+function soilReport(result){
+ if(!result.soilCells)return '<p class="note">Tidak ada lahan tanah yang memakai model resapan di pulau ini.</p>'
+ const points=result.capacityLog.map((v,i)=>(i*5)+','+(72-66*v/result.initialCapacity).toFixed(2)).join(' ')
+ return '<section class="soilReport"><strong>Daya serap tanah</strong><p>Tanah yang makin basah biasanya menyerap air lebih lambat. Perhatikan perubahan selama hujan ini.</p>'+
+  '<svg viewBox="0 0 300 75" role="img" aria-label="Kapasitas resapan rata-rata dari '+num(result.initialCapacity)+' menjadi '+num(result.capacity)+' mm per jam"><polygon points="0,72 '+points+' 300,72" fill="#b0e9d6"/><polyline points="'+points+'" fill="none" stroke="#077865" stroke-width="3"/></svg>'+
+  '<div><b>Awal · '+num(result.initialCapacity)+'</b><b>Akhir · '+num(result.capacity)+' mm/jam</b></div>'+
+  '<p>Garis menunjukkan seberapa cepat tanah bisa menyerap air jika airnya cukup. Angka Air meresap menunjukkan air yang sudah masuk ke tanah.</p>'+
+  '<small>Regresi linear belajar dari 12 titik uji di dua lokasi UMY. Hanya pola perubahan yang dipakai. Laju awal tiap jenis lahan mengikuti rancangan permainan.</small></section>'
+}
+function update(){
+ $('clock').value=storm.t
+ if(storm.soilCells){
+  const percent=Math.round(100*storm.capacity/storm.initialCapacity)
+  $('soilStatus').hidden=false
+  $('soilPct').textContent=percent+'% dari awal'
+  $('soilStatus').querySelector('i').style.width=percent+'%'
+ }
+ $('stats').innerHTML='<p>Menit ke<strong>'+storm.t+'</strong></p><p>Luas tergenang<strong>'+coverage(storm.wet)+'</strong></p><p>Air meresap<strong>'+num(storm.absorbed/C)+' mm</strong></p>'
+ dirty=true
+ if(storm.t===60){
+  ambience('sun')
+  $('top').innerHTML=(guide?'':b('advisor',owl()+'Tanya Ruru'))+b('replay','Ulangi','undo')+b('summary','Hasil','book')
+  on('advisor',rainGuide)
+  const result=storm,old=previous?.event===result.event&&(!guide||previous.step===guide-2)?previous:null,delta=old?result.wet-old.wet:0
+  const compare=old?'<p>Dengan cuaca yang sama, luas genangan '+(delta?(delta<0?'turun':'naik')+' dari <b>'+coverage(old.wet)+'</b> menjadi <b>'+coverage(result.wet)+'</b>.':'tetap <b>'+coverage(result.wet)+'</b>.')+'</p>':''
+  if(guide===2)lessonStart=result.wet
+  if(guide===8)mark(0)
+  const explanation=guide?lessonReport(result,previous):result.event===2?'Air masuk dari hulu. Coba sambungkan petak hulu ke tepi pulau dengan sungai.':'Coba ganti beberapa petak beton dengan taman. Jalankan cuaca yang sama dan bandingkan hasilnya.'
+  const homes=affected(map,result.water)
+  const report=(map.includes('drain')&&!guide?'<p class="blocked">Ada '+map.filter(k=>k==='drain').length+' selokan tersumbat. Air tidak bisa keluar lewat kisi itu. Bersihkan lalu uji cuaca yang sama.</p>':'')+'<p><b>'+coverage(result.wet)+' wilayah kota</b> tergenang setelah satu jam. <b>'+homes+' bangunan</b> terdampak.</p>'+compare+'<p>'+explanation+'</p><details><summary>Ke mana air pergi?</summary>'+soilReport(result)+'<p class="note">Rata-rata seluruh pulau dalam mm. Masuk '+num(result.input/C)+', meresap '+num(result.absorbed/C)+', keluar '+num(result.exit/C)+', tersisa '+num(result.stored/C)+'. Persentase membandingkan luas daratan yang tergenang dengan luas seluruh kota. Daratan dihitung tergenang mulai 20 mm air. Perairan dan jembatan tidak dianggap tergenang. Tampilan air diperbesar supaya mudah dilihat. Ini bukan ukuran banjir sungguhan.</p></details><div class="row">'+b('see','Lihat pulau')+b('restart',({2:'Tanam pohon',4:'Cek selokan',6:'Buat taman',8:'Lihat jalur'})[guide]||'Bangun lagi','build','yellow')+'</div>'
+  if(!guide)previous={wet:result.wet,event:result.event,absorbed:result.absorbed}
+  function show(){
+   pop('Setelah hujan',report+(guide?'':b('afterAI',owl()+'Tanya Ruru untuk cuaca ini',null,'blue')))
+   on('see',()=>modal.close());on('restart',back)
+   on('afterAI',()=>{hoot();editor();recommend(result.event)})
+  }
+  on('summary',show);on('replay',()=>run(result.event));show()
+ }
+}
+function back(){
+ modal.close()
+ if(guide&&storm.t===60){
+  if(guide===8){journey();return}
+  previous={wet:storm.wet,event:storm.event,absorbed:storm.absorbed,exit:storm.exit,step:guide}
+  setLesson(guide+1);return
+ }
+ editor()
+}
+const at=e=>pick(canvas,cam,e.clientX,e.clientY)
+function grab(e){
+ if(cam.flat||!supports3D())return at(e)
+ const rise=cam.zoom*Math.cos(cam.tilt)*canvas.clientHeight/canvas.height
+ const heights={tower:3.12,tree:1.25,school:1.65,shop:.81,house:.91,hill:1.06,wall:.66,market:.84,hospital:1.36,play:1.1,bus:.94,forest:1.6,orchard:1.1}
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width
+ for(let z=3.15;z>.06;z-=.06){
+  const i=pick(canvas,cam,e.clientX,e.clientY+rise*z)
+  if(i<0||!(heights[keyAt(map,i)]>=z))continue
+  const [a,b]=project(cam,i,z)
+  if(Math.abs(x-a)<cam.zoom*.41&&Math.abs((e.clientY-r.top)*canvas.height/r.height-b)<cam.zoom*.23)return i
+ }
+ return at(e)
+}
+canvas.onpointerdown=e=>{
+ if(page==='home'||moving)return
+ if(suggestion&&e.button===0&&!panMode){if(suggestion.k==='clear'?map[at(e)]==='drain':cells(suggestion.i,suggestion.k).includes(at(e)))$('accept').click();else resetSuggestion();return}
+ const i=guide||['drain','clear'].includes(map[at(e)])?at(e):grab(e)
+ moving={id:e.pointerId,x:e.clientX,y:e.clientY,i,kind:page==='rain'||panMode||e.button!==0||e.shiftKey||i<0?'pan':'map',pan:pan.slice()}
+ canvas.setPointerCapture(e.pointerId)
+}
+canvas.addEventListener('pointermove',e=>{
+ if(moving||page!=='edit'||panMode||guide||e.pointerType==='touch')return
+ const touched=grab(e),selectable=pieces!=='erase'&&canTurn(pieceAt(map,touched))
+ canvas.style.cursor=selectable?'pointer':selection>=0?'default':''
+ const i=pieces==='erase'||selectable?touched:at(e)
+ if(i!==focus){focus=i;dirty=true}
+})
+canvas.addEventListener('pointerleave',()=>{if(!moving&&!guide){focus=-1;dirty=true}})
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onwheel=e=>{if(page!=='home'){e.preventDefault();scale(-Math.sign(e.deltaY)*.1)}}
+window.addEventListener('pointermove',e=>{
+ const m=moving
+ if(!m||m.id!==e.pointerId)return
+ const dx=e.clientX-m.x,dy=e.clientY-m.y
+ if(!m.dragged&&Math.hypot(dx,dy)<6)return
+ if(!m.dragged&&m.kind!=='pan')deselect()
+ m.dragged=true;dirty=true
+ if(m.kind==='pan'){
+  const bounds=[canvas.clientWidth,canvas.clientHeight].map(v=>v*Math.max(.45,zoom*.5))
+  pan=[dx,dy].map((v,j)=>Math.max(-bounds[j],Math.min(bounds[j],v+m.pan[j])))
+  return
+ }
+ const k=m.kind==='piece'?oriented(m.k):map[m.i]==='grass'||pieces==='erase'?selectedPiece():pieceAt(map,m.i)
+ const g=$('ghost')
+ if(g.hidden){g.hidden=false;g.innerHTML='<img alt="" src="'+thumb(k==='erase'?'grass':k)+'">'}
+ g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'
+ focus=guide?practiceSteps[guide].i??-1:at(e)
+})
+function release(){moving=null;$('ghost').hidden=true;dirty=true;focus=guide?practiceSteps[guide].i??-1:-1}
+window.addEventListener('pointercancel',release)
+window.addEventListener('pointerup',e=>{
+ const m=moving
+ if(!m||m.id!==e.pointerId)return
+ const i=at(e)
+ release()
+ if(page!=='edit')return
+ if(m.kind==='pan'){
+  if(!m.dragged&&m.i<0&&e.button===0)deselect()
+  return
+ }
+ if(m.kind==='piece'){pieces=m.k;markPiece();if(m.dragged)place(i,selectedPiece());return}
+ if(!m.dragged){
+  if(selectAt(m.i))return
+  if(selection>=0){deselect();return}
+ }
+ if(m.dragged&&map[m.i]!=='grass'&&pieces!=='erase')place(i,pieceAt(map,m.i),m.i)
+ else place(pieces==='erase'&&!m.dragged?m.i:i,selectedPiece())
+})
+canvas.onkeydown=e=>{
+ if(page!=='edit')return
+ let n=focus<0?target:focus
+ if(e.key.startsWith('Arrow')){
+  if(selection>=0){n=selection;deselect();focus=n}
+  if(focus>=0){
+   const dir=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key)
+   const step=[-N,1,N,-1][(dir-cam.turn+4)%4]
+   if(n+step>=0&&n+step<C&&Math.abs((n+step)%N-n%N)<2)n+=step
+  }
+  focus=Math.max(0,Math.min(C-1,n));dirty=true;e.preventDefault()
+ }else if(['Enter',' ','Delete'].includes(e.key)){e.preventDefault();if(selection>=0){
+   const i=selection;deselect();if(e.key==='Delete')place(i,'erase')
+  }else if(e.key==='Delete')place(n,'erase')
+  else if(!selectAt(n))place(n,selectedPiece())}
+}
+let frameTime=0
+function frame(t){
+ if(storm&&storm.t<60&&!paused&&!modal.open){
+  if(t-last>=300){
+   const count=Math.min(6,Math.floor((t-last)/300))
+   for(let i=0;i<count;i++)storm.step()
+   last+=count*300;update()
+  }
+  if(!reduced&&t-frameTime>40)dirty=true
+ }
+ if(dirty){render();frameTime=t}
+ requestAnimationFrame(frame)
+}
+home();requestAnimationFrame(frame)
+
+</script>
+</body></html>

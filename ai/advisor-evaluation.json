@@ -1,0 +1,9 @@
+{
+  "seed": 4217,
+  "trainCities": 96,
+  "testCities": 24,
+  "train": 1618,
+  "test": 404,
+  "mae": 2.5731753070281234,
+  "meanBaseline": 5.404499453782436
+}

@@ -1,0 +1,61 @@
+{
+  "source": "https://www.kaggle.com/datasets/naiyakhalid/flood-prediction-dataset",
+  "file": "flood.csv",
+  "zip_sha256": "3f0363cb851039b89b0b4606a6372128575c1cff693198c98947d4dcb6d4ab6e",
+  "sha256": "9cf6a2339d7c7524620f99497801c278e3c1ed0aca8d0fde22a683508fa10e8d",
+  "members": [
+    "flood.csv",
+    "sample_submission.csv",
+    "test.csv",
+    "train.csv"
+  ],
+  "license": "Belum terverifikasi",
+  "counts": [
+    35000,
+    7500,
+    7500
+  ],
+  "seed": 42,
+  "split": "PCG64",
+  "group_overlap": 0,
+  "duplicate": 0,
+  "conflicting": 0,
+  "missing": 0,
+  "types": "20 integer, 1 float",
+  "profile_overlap": {
+    "train.csv": 0,
+    "test.csv": 0
+  },
+  "train_target": {
+    "count": 35000.0,
+    "mean": 0.4998327142857142,
+    "std": 0.05003829943825987,
+    "min": 0.285,
+    "25%": 0.465,
+    "50%": 0.5,
+    "75%": 0.535,
+    "max": 0.725
+  },
+  "validation_target": {
+    "count": 7500.0,
+    "mean": 0.4992493333333333,
+    "std": 0.050178802508480086,
+    "min": 0.335,
+    "25%": 0.465,
+    "50%": 0.5,
+    "75%": 0.535,
+    "max": 0.715
+  },
+  "windows": [
+    "2.3.5",
+    "3.0.1"
+  ],
+  "linux": [
+    "Python 3.12.16",
+    "pandas 2.2.3",
+    "numpy 2.3.5",
+    "scikit-learn 1.8.0",
+    "joblib 1.5.3",
+    "matplotlib 3.10.8"
+  ]
+}

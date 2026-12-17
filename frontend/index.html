@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>BanjirGuard 4.5.2 • Pulau Hujan</title>
+<link rel="stylesheet" href="play.css">
+</head>
+<body class="home">
+<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="sea" aria-hidden="true"></div>
+<header>
+<button id="back" aria-label="Kembali" title="Kembali">← <span>Kembali</span></button>
+<button id="home" aria-label="Menu utama"><svg viewBox="0 0 42 46" width="40"><path d="M21 1Q3 18 3 28a18 17 0 0 0 36 0Q39 18 21 1" fill="#0a85e7" stroke="#fff" stroke-width="3"/><path d="M11 24q10-11 20 0v10H11" fill="#fff"/><path d="M18 34v-6h6v6" fill="#feae23"/></svg>Banjir<span>Guard</span></button>
+<div id="status" aria-live="polite"></div>
+<button id="sound" aria-label="Suara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path/></svg></button>
+<div id="top"></div>
+</header>
+<main>
+<div id="map"><canvas tabindex="0" id="world" aria-label="Pulau. Pilih benda, gunakan panah dan Enter untuk memasang."></canvas></div>
+<div id="ui"></div>
+<div id="toast" role="status"></div>
+<div id="ghost" hidden></div>
+</main>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<script type="module" src="play.mjs"></script>
+</body></html>

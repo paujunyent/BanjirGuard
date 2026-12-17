@@ -1,0 +1,55 @@
+{
+  "source": "UMY, Prabowo et al., tables 3 and 4, page 7",
+  "sha256": "538076b7a51d36848686ec26f0f5143c1a18a2e75b6efb71563803bfe76f6146",
+  "readings": 92,
+  "curves": 12,
+  "fitIntervals": 60,
+  "folds": [
+    {
+      "testSite": 1,
+      "slope": -0.021419846218160093,
+      "test": {
+        "n": 30,
+        "mae": 0.17161211501631216,
+        "rmse": 0.19173256464128421,
+        "fixedInitialMAE": 0.47571890017065455,
+        "constantMeanMAE": 0.20794777851635887
+      },
+      "later": {
+        "n": 8,
+        "mae": 0.18801618442346915,
+        "rmse": 0.1884741381954136,
+        "fixedInitialMAE": 0.7235123398774714,
+        "constantMeanMAE": 0.3867092849788933
+      }
+    },
+    {
+      "testSite": 2,
+      "slope": -0.03027781769887033,
+      "test": {
+        "n": 30,
+        "mae": 0.1334232666555036,
+        "rmse": 0.17170698681642055,
+        "fixedInitialMAE": 0.3368030548985782,
+        "constantMeanMAE": 0.1586645796493456
+      },
+      "later": {
+        "n": 12,
+        "mae": 0.2771034175715939,
+        "rmse": 0.2964145034921501,
+        "fixedInitialMAE": 0.4798420249001644,
+        "constantMeanMAE": 0.09081978411716275
+      }
+    }
+  ],
+  "crossSite": {
+    "mae": 0.15251769083590788,
+    "constantMeanMAE": 0.18330617908285224,
+    "fixedInitialMAE": 0.4062609775346164
+  },
+  "final": {
+    "slope": -0.025848831958515214,
+    "first": 5,
+    "plateau": 30
+  }
+}

@@ -1,0 +1,11 @@
+*.sqlite*
+__pycache__/
+.venv/
+ai/data/*
+node_modules/
+
+
+!ai/data/README.md
+!ai/data/umy-infiltration.csv
+*.pyc
+*.log
